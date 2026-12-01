@@ -11,6 +11,10 @@ Gran Milla es una aplicación web desarrollada con **React + TypeScript + Vite**
 - Mapas interactivos de OpenStreetMap y enlaces para abrir cada atractivo.
 - Fuentes oficiales para verificar accesos, horarios, tarifas y condiciones.
 - Diseño adaptable a móviles y carga diferida de imágenes del catálogo.
+- Favoritos de destinos y atractivos, persistidos en el navegador.
+- Planificador por días con fechas, cantidad de viajeros y notas.
+- Itinerarios guardables, recuperables, exportables a texto e imprimibles como PDF.
+- Formulario de contacto y envío de itinerarios por correo mediante FormSubmit.
 
 > El perfil de gasto y las duraciones son referencias editoriales, no cotizaciones. La información operativa puede cambiar; cada viajero debe verificarla en las fuentes oficiales antes de salir.
 
@@ -32,6 +36,9 @@ Gran-Milla/
       DestinationMap.tsx
       DestinationsExplorer.tsx
       ContactForm.tsx
+      TravelWorkspace.tsx
+    context/
+      TravelContext.tsx
     config/env.ts
     data/destinations.ts
     styles/global.css
@@ -51,6 +58,7 @@ La aplicación utiliza rutas basadas en hash, por lo que las fichas tienen enlac
 - Quiénes somos: /#/about
 - Catálogo: /#/destinos
 - Ficha individual: /#/destinos/<slug>
+- Mi viaje: /#/mi-viaje
 
 Los slugs actuales son: ushuaia, el-calafate, bariloche, san-martin-de-los-andes, mendoza, valles-calchaquies, purmamarca, iguazu, sierras-centrales y mar-del-plata.
 
@@ -69,6 +77,16 @@ La aplicación estará disponible en localhost:5173.
 - npm run build: verificación TypeScript y build de producción.
 - npm run preview: vista previa del build.
 
-## Próxima etapa
+## Mi viaje y almacenamiento
 
-La siguiente etapa puede incorporar planificación de itinerarios, favoritos persistentes, guardado de viajes y un flujo de contacto conectado a un backend.
+La sección **Mi viaje** centraliza favoritos, planificación diaria, viajes guardados, exportación e impresión. Los datos se almacenan en `localStorage` del navegador: no requieren cuenta ni base de datos, pero tampoco se sincronizan automáticamente entre dispositivos. Para conservar una copia, exportá el itinerario o imprimilo como PDF.
+
+## Configurar FormSubmit en Vercel
+
+1. Definí `VITE_FORMSUBMIT_EMAIL` en las variables de entorno del proyecto de Vercel con el correo receptor o el identificador privado de FormSubmit.
+2. Volvé a desplegar la aplicación para que Vite incorpore la variable al build.
+3. Hacé un primer envío desde el formulario y confirmá el formulario desde el correo de activación que envía FormSubmit. Hasta completar esa confirmación, los envíos no llegan al buzón habitual.
+
+La variable se incorpora al frontend porque FormSubmit recibe los envíos directamente desde el navegador; no debe tratarse como una contraseña. Para reducir la exposición del correo, FormSubmit permite utilizar un identificador privado en lugar de la dirección visible. El envío AJAX no incluye una respuesta automática al visitante.
+
+Copiá `.env.example` a `.env.local` para probarlo localmente. En Vercel, cargá la misma variable en **Settings → Environment Variables** y generá un nuevo deployment.

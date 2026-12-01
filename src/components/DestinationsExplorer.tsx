@@ -1,4 +1,9 @@
+function normalizeSearch(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+}
+
 import { useMemo, useState } from "react";
+import { useTravel } from "../context/TravelContext";
 import {
   BUDGET_PROFILES,
   DESTINATIONS,
@@ -12,6 +17,7 @@ import {
 } from "../data/destinations";
 
 export default function DestinationsExplorer() {
+  const { isFavorite, toggleFavorite } = useTravel();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<Region | "">("");
   const [season, setSeason] = useState<Season | "">("");
@@ -19,7 +25,7 @@ export default function DestinationsExplorer() {
   const [budget, setBudget] = useState<BudgetProfile | "">("");
 
   const filteredDestinations = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("es");
+    const normalizedQuery = normalizeSearch(query);
 
     return DESTINATIONS.filter((destination) => {
       const matchesQuery =
@@ -30,7 +36,7 @@ export default function DestinationsExplorer() {
           destination.region,
           destination.description,
           ...destination.travelStyles
-        ].some((value) => value.toLocaleLowerCase("es").includes(normalizedQuery));
+        ].some((value) => normalizeSearch(value).includes(normalizedQuery));
 
       const matchesRegion = !region || destination.region === region;
       const matchesSeason = !season || destination.bestSeasons.includes(season);
@@ -124,7 +130,10 @@ export default function DestinationsExplorer() {
 
       {filteredDestinations.length > 0 ? (
         <div className="destination-grid">
-          {filteredDestinations.map((destination) => (
+          {filteredDestinations.map((destination) => {
+            const favorite = { type: "destination" as const, destinationSlug: destination.slug };
+            const saved = isFavorite(favorite);
+            return (
             <article key={destination.slug} className="destination-card">
               <a className="destination-card-link" href={"#/destinos/" + destination.slug}>
                 <div className="destination-image-wrap">
@@ -150,8 +159,12 @@ export default function DestinationsExplorer() {
                   <span className="destination-cta">Ver guía del destino <span aria-hidden="true">→</span></span>
                 </div>
               </a>
+              <button className="favorite-toggle destination-favorite" type="button" aria-pressed={saved} aria-label={(saved ? "Quitar " : "Guardar ") + destination.name + (saved ? " de favoritos" : " en favoritos")} onClick={() => toggleFavorite(favorite)}>
+                <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+              </button>
             </article>
-          ))}
+          );
+          })}
         </div>
       ) : (
         <div className="empty-results" role="status">

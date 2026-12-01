@@ -2,10 +2,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
+import { TravelProvider } from './context/TravelContext'
 import './styles/global.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <TravelProvider>
+      <App />
+    </TravelProvider>
   </React.StrictMode>
 )
