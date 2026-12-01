@@ -394,6 +394,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .attraction-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
 .attraction-card p { margin: 0; color: var(--ink-700); line-height: 1.65; font-size: .9rem; }
+.attraction-links { display: flex; flex-wrap: wrap; gap: .8rem; }
 .attraction-card a, .official-sources a { width: fit-content; color: #94602e; font-size: .87rem; font-weight: 750; text-decoration: none; }
 .attraction-card a:hover, .official-sources a:hover { text-decoration: underline; }
 
