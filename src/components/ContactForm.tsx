@@ -71,7 +71,6 @@ export default function ContactForm({ itinerarySummary = "" }: ContactFormProps)
         </div>
         <label><span>Mensaje (opcional al enviar el itinerario)</span><textarea name="message" placeholder="Contanos qué necesitás o qué tipo de viaje estás buscando..." value={form.message} onChange={handleChange} /></label>
         <input type="hidden" name="itinerary" value={itinerarySummary} />
-        <p className="form-privacy-note">Usamos estos datos para responder tu consulta o revisar el itinerario que compartís. <a href="/privacidad">Consultá la política de privacidad</a>.</p>
         <div className="honeypot-field" aria-hidden="true"><label>Dejá este campo vacío<input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label></div>
         <div className="workspace-form-actions">
           <button type="submit" name="intent" value="contact" disabled={isSubmitting || !ENV.contactEmail}>{isSubmitting ? "Enviando..." : "Enviar consulta"}</button>
