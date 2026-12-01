@@ -864,3 +864,526 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: .88rem;
   }
 }
+
+
+/* Responsive layout: tablet and mobile */
+.site-footer {
+  justify-items: center;
+}
+
+.newsletter-bar {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .6rem .85rem;
+  padding: .75rem .9rem;
+}
+.newsletter-bar > label {
+  white-space: normal;
+  font-size: 1rem;
+}
+.newsletter-controls {
+  width: clamp(280px, 40vw, 420px);
+  min-width: 0;
+}
+.newsletter-controls button {
+  white-space: nowrap;
+}
+.newsletter-status {
+  grid-column: 1 / -1;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .container,
+  .site-header {
+    width: min(calc(100% - 2rem), 1180px);
+  }
+
+  .site-nav {
+    gap: .12rem;
+  }
+  .site-nav a {
+    padding: .48rem .62rem;
+    font-size: .86rem;
+  }
+
+  .destination-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .search-field {
+    grid-column: span 2;
+  }
+  .destinations-heading .section-description {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-strip {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+  }
+
+  .workspace-hero {
+    grid-template-columns: 1fr;
+  }
+  .workspace-columns {
+    grid-template-columns: 1fr;
+  }
+  .workspace-favorites-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .destination-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(calc(100% - 1.5rem), 1180px);
+    padding-top: .85rem;
+    padding-bottom: 2.5rem;
+    gap: 1rem;
+  }
+
+  .site-header {
+    width: min(calc(100% - 1.5rem), 1180px);
+    height: auto;
+    min-height: 76px;
+    flex-direction: row;
+    align-items: center;
+    padding: .3rem 0;
+    gap: .5rem;
+  }
+  .site-brand {
+    flex: 0 0 80px;
+    width: 80px;
+    height: 76px;
+  }
+  .site-brand img {
+    width: 80px;
+    height: 80px;
+  }
+  .site-nav {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .12rem;
+  }
+  .site-nav a {
+    padding: .42rem .5rem;
+    font-size: .8rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: clamp(1.1rem, 4vw, 1.8rem);
+    gap: 1rem;
+  }
+  .hero-brand-image {
+    display: none;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+  .hero-lead {
+    margin: .9rem 0 1.1rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .intro-strip {
+    grid-template-columns: 1fr;
+    padding: 1.1rem 1.2rem;
+    gap: .6rem;
+  }
+  .intro-strip h2 {
+    white-space: normal;
+    font-size: 1.1rem;
+  }
+
+  .destination-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    padding: .8rem;
+  }
+  .search-field {
+    grid-column: 1 / -1;
+  }
+  .filter-reset {
+    width: 100%;
+  }
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+  }
+  .destinations-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .results-count {
+    white-space: normal;
+  }
+
+  .destination-detail-hero {
+    min-height: 300px;
+  }
+  .destination-detail-overlay {
+    padding: 1.2rem;
+  }
+  .destination-detail-overlay h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+  .destination-detail-body {
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+  .destination-overview,
+  .destination-practical-grid {
+    grid-template-columns: 1fr;
+  }
+  .attraction-grid {
+    grid-template-columns: 1fr;
+  }
+  .destination-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .map-frame,
+  .map-frame iframe {
+    min-height: 280px;
+    height: 300px;
+  }
+
+  .workspace-hero {
+    grid-template-columns: 1fr;
+    padding: 1.2rem;
+  }
+  .workspace-hero h1 {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+  }
+  .workspace-columns {
+    grid-template-columns: 1fr;
+  }
+  .workspace-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .trip-fields-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .add-stop-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .add-stop-form .day-field {
+    max-width: none;
+  }
+  .saved-trips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-detail-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .newsletter-bar {
+    width: min(100%, 520px);
+    grid-template-columns: 1fr;
+    justify-self: center;
+  }
+  .newsletter-bar > label {
+    text-align: center;
+    font-size: .95rem;
+  }
+  .newsletter-controls {
+    width: 100%;
+  }
+  .site-footer {
+    padding: 1rem;
+    gap: .75rem;
+  }
+  .footer-legal {
+    gap: .45rem .8rem;
+  }
+}
+
+@media (max-width: 560px) {
+  p,
+  li {
+    text-align: left;
+  }
+
+  .site-header {
+    width: min(calc(100% - 1.25rem), 1180px);
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .35rem 0 .5rem;
+  }
+  .site-brand {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+  }
+  .site-brand img {
+    width: 76px;
+    height: 76px;
+  }
+  .site-nav {
+    width: 100%;
+    justify-content: center;
+    gap: .12rem .25rem;
+  }
+  .site-nav a {
+    padding: .42rem .55rem;
+    font-size: .8rem;
+  }
+
+  .container {
+    width: min(calc(100% - 1.1rem), 1180px);
+    padding-top: .65rem;
+    gap: .85rem;
+  }
+  .glass-card {
+    border-radius: 15px;
+  }
+  .hero {
+    padding: 1.05rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.85rem, 9vw, 2.5rem);
+  }
+  .primary-link {
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .destination-filters {
+    grid-template-columns: 1fr;
+    padding: .75rem;
+  }
+  .search-field {
+    grid-column: auto;
+  }
+  .destination-grid {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+  .destination-card-content {
+    min-height: 0;
+    padding: .9rem;
+  }
+  .destination-card h3 {
+    font-size: 1.1rem;
+  }
+  .destination-card-description {
+    display: block;
+    overflow: visible;
+    font-size: .88rem;
+  }
+  .destination-meta {
+    font-size: .74rem;
+  }
+
+  .destination-detail-hero {
+    min-height: 260px;
+    border-radius: 15px;
+  }
+  .destination-detail-overlay {
+    padding: 1rem;
+  }
+  .destination-detail-overlay h1 {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+  .destination-detail-body {
+    padding: .9rem;
+  }
+  .destination-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .practical-card {
+    padding: .9rem;
+  }
+  .map-frame,
+  .map-frame iframe {
+    min-height: 250px;
+    height: 270px;
+  }
+  .route-section,
+  .about-page {
+    padding: 1rem;
+  }
+
+  .workspace-panel,
+  .saved-trips-panel,
+  .workspace-contact,
+  .trip-checklist {
+    padding: .9rem;
+  }
+  .workspace-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+  }
+  .workspace-stats div {
+    padding: .65rem .3rem;
+  }
+  .workspace-stats strong {
+    font-size: 1.25rem;
+  }
+  .workspace-stats span {
+    font-size: .68rem;
+  }
+  .workspace-favorites-list,
+  .saved-trips-grid,
+  .workspace-form-grid,
+  .trip-fields-row {
+    grid-template-columns: 1fr;
+  }
+  .trip-fields-row {
+    gap: .6rem;
+  }
+  .add-stop-form {
+    grid-template-columns: 1fr;
+    padding: .7rem;
+  }
+  .itinerary-day li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .45rem;
+  }
+  .itinerary-day li > span {
+    grid-column: 1 / -1;
+  }
+  .itinerary-day li label {
+    grid-column: 1;
+  }
+  .itinerary-day li .icon-action {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .planner-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .planner-actions button {
+    width: 100%;
+    padding: .65rem .5rem;
+    font-size: .8rem;
+  }
+  .workspace-form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .workspace-form-actions button {
+    width: 100%;
+  }
+  .saved-trip-card {
+    flex-direction: column;
+  }
+  .saved-trip-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .trip-task-list {
+    grid-template-columns: 1fr;
+  }
+  .add-task-form > div {
+    flex-wrap: wrap;
+  }
+  .add-task-form input {
+    min-width: 0;
+  }
+
+  .contact-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-detail-card:last-child {
+    grid-column: auto;
+  }
+  .contact-hours-line {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow: visible;
+    text-align: center;
+    gap: .35rem;
+  }
+  .contact-hours-line h3,
+  .contact-hours-line p {
+    max-width: 100%;
+    text-align: center;
+  }
+  .contact-social-links {
+    flex-wrap: wrap;
+    gap: .8rem 1.1rem;
+  }
+
+  .newsletter-bar {
+    width: min(100%, 420px);
+    padding: .75rem;
+  }
+  .newsletter-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+  .newsletter-controls button {
+    width: 100%;
+  }
+  .newsletter-status {
+    font-size: .74rem;
+    line-height: 1.45;
+  }
+
+  .footer-copyright {
+    font-size: .78rem;
+    line-height: 1.5;
+  }
+  .footer-legal {
+    gap: .4rem .65rem;
+  }
+  .footer-legal a {
+    font-size: .7rem;
+  }
+  .form {
+    gap: .7rem;
+  }
+  .form input,
+  .form textarea {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .about-page p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-nav a {
+    padding: .38rem .42rem;
+    font-size: .74rem;
+  }
+  .destination-facts {
+    grid-template-columns: 1fr;
+  }
+  .workspace-stats {
+    grid-template-columns: 1fr;
+  }
+  .planner-actions {
+    grid-template-columns: 1fr;
+  }
+  .planner-actions button {
+    font-size: .86rem;
+  }
+  .contact-hours-line {
+    font-size: .82rem;
+  }
+}
