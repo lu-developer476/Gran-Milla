@@ -26,29 +26,20 @@ export default function DestinationsExplorer() {
 
   const filteredDestinations = useMemo(() => {
     const normalizedQuery = normalizeSearch(query);
-
     return DESTINATIONS.filter((destination) => {
       const matchesQuery =
         !normalizedQuery ||
-        [
-          destination.name,
-          destination.province,
-          destination.region,
-          destination.description,
-          ...destination.travelStyles
-        ].some((value) => normalizeSearch(value).includes(normalizedQuery));
-
+        [destination.name, destination.province, destination.region, destination.description, ...destination.travelStyles]
+          .some((value) => normalizeSearch(value).includes(normalizedQuery));
       const matchesRegion = !region || destination.region === region;
       const matchesSeason = !season || destination.bestSeasons.includes(season);
       const matchesStyle = !style || destination.travelStyles.includes(style);
       const matchesBudget = !budget || destination.budgetProfile === budget;
-
       return matchesQuery && matchesRegion && matchesSeason && matchesStyle && matchesBudget;
     });
   }, [query, region, season, style, budget]);
 
   const hasFilters = Boolean(query || region || season || style || budget);
-
   function clearFilters() {
     setQuery("");
     setRegion("");
@@ -62,11 +53,8 @@ export default function DestinationsExplorer() {
       <div className="destinations-heading">
         <div>
           <p className="eyebrow">Elegí tu próximo recorrido</p>
-          <h2 id="destinations-title">Destinos destacados</h2>
-          <p className="section-description">
-            Explorá por región, temporada, estilo de viaje o perfil de gasto. Cada ficha reúne
-            atractivos, recomendaciones y fuentes oficiales para seguir investigando.
-          </p>
+          <h2 id="destinations-title">Destacados</h2>
+          <p className="section-description">Explorá por región, temporada, estilo de viaje o perfil de gasto. Cada ficha reúne atractivos, recomendaciones y fuentes oficiales para seguir investigando.</p>
         </div>
         <span className="results-count" aria-live="polite">
           {filteredDestinations.length} de {DESTINATIONS.length} destinos
@@ -76,15 +64,8 @@ export default function DestinationsExplorer() {
       <div className="destination-filters" aria-label="Filtros de destinos">
         <label className="search-field">
           <span>Buscar destino</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ej. Bariloche, Jujuy, naturaleza..."
-            aria-label="Buscar por destino, provincia o actividad"
-          />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Bariloche, Jujuy, naturaleza..." aria-label="Buscar por destino, provincia o actividad" />
         </label>
-
         <label>
           <span>Región</span>
           <select value={region} onChange={(event) => setRegion(event.target.value as Region | "")}>
@@ -92,7 +73,6 @@ export default function DestinationsExplorer() {
             {REGIONS.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
-
         <label>
           <span>Temporada recomendada</span>
           <select value={season} onChange={(event) => setSeason(event.target.value as Season | "")}>
@@ -100,7 +80,6 @@ export default function DestinationsExplorer() {
             {SEASONS.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
-
         <label>
           <span>Tipo de viaje</span>
           <select value={style} onChange={(event) => setStyle(event.target.value as TravelStyle | "")}>
@@ -108,7 +87,6 @@ export default function DestinationsExplorer() {
             {TRAVEL_STYLES.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
-
         <label>
           <span>Perfil de gasto</span>
           <select value={budget} onChange={(event) => setBudget(event.target.value as BudgetProfile | "")}>
@@ -116,16 +94,11 @@ export default function DestinationsExplorer() {
             {BUDGET_PROFILES.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
-
-        <button className="filter-reset" type="button" onClick={clearFilters} disabled={!hasFilters}>
-          Limpiar filtros
-        </button>
+        <button className="filter-reset" type="button" onClick={clearFilters} disabled={!hasFilters}>Limpiar filtros</button>
       </div>
 
       <p className="filter-disclaimer">
-        El perfil de gasto es orientativo y compara el costo relativo habitual del destino; no es
-        una cotización. La temporada recomendada tampoco garantiza disponibilidad o condiciones
-        climáticas favorables: verificá siempre la información antes de viajar.
+        La temporada recomendada tampoco garantiza disponibilidad o condiciones climáticas favorables: verificá siempre la información antes de viajar.
       </p>
 
       {filteredDestinations.length > 0 ? (
@@ -134,36 +107,28 @@ export default function DestinationsExplorer() {
             const favorite = { type: "destination" as const, destinationSlug: destination.slug };
             const saved = isFavorite(favorite);
             return (
-            <article key={destination.slug} className="destination-card">
-              <a className="destination-card-link" href={"#/destinos/" + destination.slug}>
-                <div className="destination-image-wrap">
-                  <img
-                    className="destination-image"
-                    src={destination.image}
-                    alt={"Paisaje de " + destination.name}
-                    loading="lazy"
-                    decoding="async"
-                    width="960"
-                    height="540"
-                  />
-                  <span className="destination-region">{destination.region}</span>
-                </div>
-                <div className="destination-card-content">
-                  <p className="destination-province">{destination.province}</p>
-                  <h3>{destination.name}</h3>
-                  <p className="destination-card-description">{destination.description}</p>
-                  <div className="destination-meta">
-                    <span>{destination.suggestedStay}</span>
-                    <span>{destination.budgetProfile} · orientativo</span>
+              <article key={destination.slug} className="destination-card">
+                <a className="destination-card-link" href={"#/destinos/" + destination.slug}>
+                  <div className="destination-image-wrap">
+                    <img className="destination-image" src={destination.image} alt={"Paisaje de " + destination.name} loading="lazy" decoding="async" width="960" height="540" />
+                    <span className="destination-region">{destination.region}</span>
                   </div>
-                  <span className="destination-cta">Ver guía del destino <span aria-hidden="true">→</span></span>
-                </div>
-              </a>
-              <button className="favorite-toggle destination-favorite" type="button" aria-pressed={saved} aria-label={(saved ? "Quitar " : "Guardar ") + destination.name + (saved ? " de favoritos" : " en favoritos")} onClick={() => toggleFavorite(favorite)}>
-                <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
-              </button>
-            </article>
-          );
+                  <div className="destination-card-content">
+                    <p className="destination-province">{destination.province}</p>
+                    <h3>{destination.name}</h3>
+                    <p className="destination-card-description">{destination.description}</p>
+                    <div className="destination-meta">
+                      <span>{destination.suggestedStay}</span>
+                      <span>{destination.budgetProfile} · orientativo</span>
+                    </div>
+                    <span className="destination-cta">Ver guía del destino <span aria-hidden="true">→</span></span>
+                  </div>
+                </a>
+                <button className="favorite-toggle destination-favorite" type="button" aria-pressed={saved} aria-label={(saved ? "Quitar " : "Guardar ") + destination.name + (saved ? " de favoritos" : " en favoritos")} onClick={() => toggleFavorite(favorite)}>
+                  <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+                </button>
+              </article>
+            );
           })}
         </div>
       ) : (
