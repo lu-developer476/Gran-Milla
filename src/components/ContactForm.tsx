@@ -13,8 +13,7 @@ export default function ContactForm() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    setStatus("Mensaje recibido. Pronto nos estaremos contactando.")
-    setForm({ name: "", email: "", message: "" })
+    setStatus("Demostración: el mensaje no fue enviado. El formulario todavía no está conectado a un servicio de contacto.")
   }
 
   return (
