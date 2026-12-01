@@ -131,7 +131,6 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
         </section>
 
         <section className="official-sources">
-          <p className="eyebrow">Información para verificar</p>
           <h2>Fuentes oficiales</h2>
           <ul>
             {destination.officialSources.map((source) => (
