@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "build": "tsc && vite build && node scripts/generate-seo.mjs",
+    "preview": "vite preview",
+    "test:compile": "tsc -p tsconfig.test.json",
+    "test": "npm run test:compile && node --test tests/*.test.cjs"
   },
   "dependencies": {
     "react": "^18.3.0",

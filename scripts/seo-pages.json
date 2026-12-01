@@ -1,0 +1,102 @@
+{
+  "baseUrl": "https://granmilla.vercel.app",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Gran Milla | Descubrí Argentina",
+      "description": "Explorá destinos de Argentina, compará regiones y temporadas y organizá tu próximo recorrido.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos",
+      "title": "Destinos de Argentina | Gran Milla",
+      "description": "Conocé destinos argentinos, filtrá por región, temporada, estilo de viaje y presupuesto orientativo.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/ushuaia",
+      "title": "Ushuaia | Guía de viaje | Gran Milla",
+      "description": "Una ciudad austral entre montañas, bosques y el Canal Beagle. Su entorno combina navegación, senderos y paisajes subantárticos.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/el-calafate",
+      "title": "El Calafate | Guía de viaje | Gran Milla",
+      "description": "Base para conocer el Parque Nacional Los Glaciares y el imponente frente del glaciar Perito Moreno.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/bariloche",
+      "title": "Bariloche | Guía de viaje | Gran Milla",
+      "description": "Lagos, bosques, cerros y una ciudad con propuestas gastronómicas y actividades durante todo el año.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/san-martin-de-los-andes",
+      "title": "San Martín de los Andes | Guía de viaje | Gran Milla",
+      "description": "Una localidad de montaña a orillas del lago Lácar, ideal para explorar bosques, playas lacustres y la Ruta de los Siete Lagos.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/mendoza",
+      "title": "Mendoza y la Cordillera | Guía de viaje | Gran Milla",
+      "description": "Vino, olivares, alta montaña y actividades al aire libre en un territorio de paisajes muy distintos.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/valles-calchaquies",
+      "title": "Valles Calchaquíes | Guía de viaje | Gran Milla",
+      "description": "Pueblos, quebradas, viñedos de altura y rutas escénicas que conectan historia y paisajes del noroeste.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/purmamarca",
+      "title": "Purmamarca | Guía de viaje | Gran Milla",
+      "description": "Un pueblo de identidad andina, con el Cerro de los Siete Colores y senderos que rodean el casco histórico.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/iguazu",
+      "title": "Iguazú | Guía de viaje | Gran Milla",
+      "description": "Selva subtropical, biodiversidad y las Cataratas del Iguazú, con circuitos de pasarelas y senderos.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/sierras-centrales",
+      "title": "Sierras Centrales | Guía de viaje | Gran Milla",
+      "description": "Sierras, ríos, embalses y pueblos con propuestas de naturaleza, historia y gastronomía regional.",
+      "sitemap": true
+    },
+    {
+      "path": "/destinos/mar-del-plata",
+      "title": "Mar del Plata | Guía de viaje | Gran Milla",
+      "description": "Playas, costa urbana, gastronomía y propuestas culturales durante todo el año.",
+      "sitemap": true
+    },
+    {
+      "path": "/contacto",
+      "title": "Contacto | Gran Milla",
+      "description": "Comunicate con Gran Milla para consultar sobre destinos y compartir tu itinerario de viaje.",
+      "sitemap": true
+    },
+    {
+      "path": "/privacidad",
+      "title": "Política de privacidad | Gran Milla",
+      "description": "Conocé cómo Gran Milla recibe, utiliza y protege la información que compartís en el sitio.",
+      "sitemap": true
+    },
+    {
+      "path": "/terminos",
+      "title": "Términos y condiciones | Gran Milla",
+      "description": "Condiciones de uso de Gran Milla, sus guías turísticas y herramientas de planificación.",
+      "sitemap": true
+    },
+    {
+      "path": "/mi-viaje",
+      "title": "Mi viaje | Gran Milla",
+      "description": "Organizá favoritos, paradas, fechas y preparativos para tu próximo viaje por Argentina.",
+      "sitemap": false,
+      "noIndex": true
+    }
+  ]
+}

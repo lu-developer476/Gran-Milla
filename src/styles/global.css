@@ -1387,3 +1387,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: .82rem;
   }
 }
+
+
+/* Páginas legales y consentimiento del newsletter */
+.legal-page { max-width: 100%; }
+.legal-page > section { max-width: 900px; margin: 1.5rem auto 0; }
+.legal-page h1 { margin: 0; }
+.legal-page h2 { margin: 0 0 .65rem; font-size: 1.18rem; }
+.legal-page p, .legal-page li { color: var(--ink-700); line-height: 1.7; text-align: left; }
+.legal-page ul { padding-left: 1.3rem; }
+.legal-page a, .newsletter-consent a, .form-privacy-note a {
+  color: #94602e; font-weight: 750; text-decoration: underline; text-underline-offset: 2px;
+}
+.newsletter-consent {
+  display: flex; grid-column: 1 / -1; align-items: flex-start; gap: .55rem;
+  color: var(--ink-700); font-size: .76rem; line-height: 1.5;
+}
+.newsletter-consent input { flex: 0 0 auto; width: 16px; min-height: 16px; margin: .12rem 0 0; }
+.form-privacy-note { margin: 0; color: var(--ink-700); font-size: .76rem; line-height: 1.5; }

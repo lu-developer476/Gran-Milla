@@ -7,9 +7,9 @@ import { assessDay, formatDuration, getTripDurationDays } from "../utils/itinera
 function favoriteLabel(favorite: FavoriteReference): { title: string; detail: string; href: string } | null {
   const destination = DESTINATIONS.find(item => item.slug === favorite.destinationSlug);
   if (!destination) return null;
-  if (favorite.type === "destination") return { title: destination.name, detail: destination.province + " · " + destination.region, href: "#/destinos/" + destination.slug };
+  if (favorite.type === "destination") return { title: destination.name, detail: destination.province + " · " + destination.region, href: "/destinos/" + destination.slug };
   const attraction = destination.attractions.find(item => item.name === favorite.attractionName);
-  return attraction ? { title: attraction.name, detail: destination.name + " · " + attraction.description, href: "#/destinos/" + destination.slug } : null;
+  return attraction ? { title: attraction.name, detail: destination.name + " · " + attraction.description, href: "/destinos/" + destination.slug } : null;
 }
 function stopLabel(stop: PlannedStop): string {
   const destination = DESTINATIONS.find(item => item.slug === stop.destinationSlug);
@@ -83,7 +83,7 @@ export default function TravelWorkspace() {
               <div><span className="favorite-kind">{favorite.type === "destination" ? "Destino" : "Atractivo"}</span><h3><a href={item.href}>{item.title}</a></h3><p>{item.detail}</p></div>
               <button className="icon-action" type="button" onClick={() => toggleFavorite(favorite)} aria-label={"Quitar " + item.title + " de favoritos"}>Quitar</button>
             </article>
-          ))}</div> : <div className="workspace-empty"><h3>Todavía no guardaste lugares</h3><p>Desde el catálogo o una ficha, tocá el corazón para sumar destinos y atractivos a esta lista.</p><a className="primary-link" href="#/destinos">Explorar destinos</a></div>}
+          ))}</div> : <div className="workspace-empty"><h3>Todavía no guardaste lugares</h3><p>Desde el catálogo o una ficha, tocá el corazón para sumar destinos y atractivos a esta lista.</p><a className="primary-link" href="/destinos">Explorar destinos</a></div>}
         </section>
 
         <section className="workspace-panel glass-card" aria-labelledby="planner-title">

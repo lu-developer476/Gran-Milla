@@ -1,9 +1,6 @@
-function normalizeSearch(value: string): string {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
-}
-
 import { useMemo, useState } from "react";
 import { useTravel } from "../context/TravelContext";
+import { filterDestinations } from "../utils/destinations";
 import {
   BUDGET_PROFILES,
   DESTINATIONS,
@@ -24,28 +21,10 @@ export default function DestinationsExplorer() {
   const [style, setStyle] = useState<TravelStyle | "">("");
   const [budget, setBudget] = useState<BudgetProfile | "">("");
 
-  const filteredDestinations = useMemo(() => {
-    const normalizedQuery = normalizeSearch(query);
-
-    return DESTINATIONS.filter((destination) => {
-      const matchesQuery =
-        !normalizedQuery ||
-        [
-          destination.name,
-          destination.province,
-          destination.region,
-          destination.description,
-          ...destination.travelStyles
-        ].some((value) => normalizeSearch(value).includes(normalizedQuery));
-
-      const matchesRegion = !region || destination.region === region;
-      const matchesSeason = !season || destination.bestSeasons.includes(season);
-      const matchesStyle = !style || destination.travelStyles.includes(style);
-      const matchesBudget = !budget || destination.budgetProfile === budget;
-
-      return matchesQuery && matchesRegion && matchesSeason && matchesStyle && matchesBudget;
-    });
-  }, [query, region, season, style, budget]);
+  const filteredDestinations = useMemo(
+    () => filterDestinations(DESTINATIONS, { query, region, season, style, budget }),
+    [query, region, season, style, budget]
+  );
 
   const hasFilters = Boolean(query || region || season || style || budget);
 
@@ -132,7 +111,7 @@ export default function DestinationsExplorer() {
             const saved = isFavorite(favorite);
             return (
             <article key={destination.slug} className="destination-card">
-              <a className="destination-card-link" href={"#/destinos/" + destination.slug}>
+              <a className="destination-card-link" href={"/destinos/" + destination.slug}>
                 <div className="destination-image-wrap">
                   <img
                     className="destination-image"

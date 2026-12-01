@@ -27,7 +27,7 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
   const destinationSaved = isFavorite(destinationFavorite);
   return (
     <article className="destination-detail">
-      <a className="back-link" href="#/destinos">← Volver a destinos</a>
+      <a className="back-link" href="/destinos">← Volver a destinos</a>
 
       <header className="destination-detail-hero">
         <img

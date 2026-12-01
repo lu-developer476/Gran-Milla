@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { isFavoriteInList, toggleFavoriteInList, type FavoriteReference } from "../utils/favorites";
+export type { FavoriteReference } from "../utils/favorites";
 
-export interface FavoriteReference { type: "destination" | "attraction"; destinationSlug: string; attractionName?: string }
 export interface PlannedStop { id: string; day: number; destinationSlug: string; attractionName?: string }
 export interface TripTask { id: string; label: string; done: boolean }
 export interface TripDraft { id: string; title: string; startDate: string; endDate: string; travelers: number; notes: string; items: PlannedStop[]; tasks: TripTask[] }
@@ -30,9 +31,6 @@ function createDefaultTasks(): TripTask[] {
 function createEmptyTrip(): TripDraft {
   return { id: createId(), title: "Mi viaje por Argentina", startDate: "", endDate: "", travelers: 2, notes: "", items: [], tasks: createDefaultTasks() };
 }
-function favoriteKey(favorite: FavoriteReference): string {
-  return favorite.type === "destination" ? "destination:" + favorite.destinationSlug : "attraction:" + favorite.destinationSlug + ":" + (favorite.attractionName ?? "");
-}
 function readTravelData(): TravelData {
   const fallback = { favorites: [], draft: createEmptyTrip(), trips: [] } as TravelData;
   if (typeof window === "undefined") return fallback;
@@ -55,15 +53,10 @@ export function TravelProvider({ children }: { children: ReactNode }) {
     catch { /* La aplicación sigue funcionando si el almacenamiento está deshabilitado o lleno. */ }
   }, [data]);
   const toggleFavorite = useCallback((favorite: FavoriteReference) => {
-    setData(current => {
-      const key = favoriteKey(favorite);
-      const exists = current.favorites.some(item => favoriteKey(item) === key);
-      return { ...current, favorites: exists ? current.favorites.filter(item => favoriteKey(item) !== key) : [...current.favorites, favorite] };
-    });
+    setData(current => ({ ...current, favorites: toggleFavoriteInList(current.favorites, favorite) }));
   }, []);
   const isFavorite = useCallback((favorite: FavoriteReference) => {
-    const key = favoriteKey(favorite);
-    return data.favorites.some(item => favoriteKey(item) === key);
+    return isFavoriteInList(data.favorites, favorite);
   }, [data.favorites]);
   const updateDraft = useCallback((changes: Partial<Omit<TripDraft, "id" | "items">>) => {
     setData(current => ({ ...current, draft: { ...current.draft, ...changes } }));
