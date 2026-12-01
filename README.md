@@ -14,6 +14,8 @@ Gran Milla es una aplicación web desarrollada con **React + TypeScript + Vite**
 - Favoritos de destinos y atractivos, persistidos en el navegador.
 - Planificador por días con fechas, cantidad de viajeros y notas.
 - Itinerarios guardables, recuperables, exportables a texto e imprimibles como PDF.
+- Lista de preparativos por viaje, editable y persistente, con progreso de tareas.
+- Avisos cuando un día combina destinos distintos o acumula demasiadas paradas.
 - Formulario de contacto y envío de itinerarios por correo mediante FormSubmit.
 
 > El perfil de gasto y las duraciones son referencias editoriales, no cotizaciones. La información operativa puede cambiar; cada viajero debe verificarla en las fuentes oficiales antes de salir.
@@ -79,7 +81,7 @@ La aplicación estará disponible en localhost:5173.
 
 ## Mi viaje y almacenamiento
 
-La sección **Mi viaje** centraliza favoritos, planificación diaria, viajes guardados, exportación e impresión. Los datos se almacenan en `localStorage` del navegador: no requieren cuenta ni base de datos, pero tampoco se sincronizan automáticamente entre dispositivos. Para conservar una copia, exportá el itinerario o imprimilo como PDF.
+La sección **Mi viaje** centraliza favoritos, planificación diaria, viajes guardados, exportación e impresión. Cada itinerario incluye una lista editable de preparativos (reservas, transporte, rutas, clima y documentación) y avisos orientativos para detectar jornadas demasiado cargadas. Los datos se almacenan en `localStorage` del navegador: no requieren cuenta ni base de datos, pero tampoco se sincronizan automáticamente entre dispositivos. Para conservar una copia, exportá el itinerario o imprimilo como PDF.
 
 ## Configurar FormSubmit en Vercel
 
