@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import ContactForm from "./ContactForm";
 import { DESTINATIONS } from "../data/destinations";
 import { useTravel, type FavoriteReference, type PlannedStop, type SavedTrip } from "../context/TravelContext";
+import { assessDay, formatDuration, getTripDurationDays } from "../utils/itinerary";
 
 function favoriteLabel(favorite: FavoriteReference): { title: string; detail: string; href: string } | null {
   const destination = DESTINATIONS.find(item => item.slug === favorite.destinationSlug);
@@ -39,6 +40,8 @@ export default function TravelWorkspace() {
   const [newTaskLabel, setNewTaskLabel] = useState("");
   const selectedDestination = DESTINATIONS.find(item => item.slug === selectedDestinationSlug);
   const itinerarySummary = useMemo(() => buildTripSummary(draft), [draft]);
+  const tripDays = getTripDurationDays(draft.startDate, draft.endDate);
+  const activeDay = tripDays === null ? selectedDay : Math.min(selectedDay, tripDays);
   const days = Array.from(new Set(draft.items.map(item => item.day))).sort((a,b) => a-b);
   const completedTasks = draft.tasks.filter(task => task.done).length;
   const taskProgress = draft.tasks.length ? Math.round((completedTasks / draft.tasks.length) * 100) : 0;
@@ -47,8 +50,8 @@ export default function TravelWorkspace() {
 
   function handleAddStop(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selectedDestinationSlug || !Number.isInteger(selectedDay) || selectedDay < 1 || selectedDay > 60) return;
-    addStop({ day: selectedDay, destinationSlug: selectedDestinationSlug, ...(selectedAttractionName ? { attractionName: selectedAttractionName } : {}) });
+    if (!selectedDestinationSlug || !Number.isInteger(activeDay) || activeDay < 1 || activeDay > 60) return;
+    addStop({ day: activeDay, destinationSlug: selectedDestinationSlug, ...(selectedAttractionName ? { attractionName: selectedAttractionName } : {}) });
     setSelectedAttractionName("");
   }
   function handleAddTask(event: FormEvent<HTMLFormElement>) {
@@ -93,21 +96,28 @@ export default function TravelWorkspace() {
               <label><span>Viajeros</span><input type="number" min="1" max="30" value={draft.travelers} onChange={event => updateDraft({ travelers: Math.min(30, Math.max(1, Number(event.target.value) || 1)) })} /></label>
             </div>
           </div>
+          {draft.startDate && !draft.endDate && <p className="itinerary-distance-note">Completá la fecha de finalización para validar cuántas jornadas tiene el viaje.</p>}
+          {draft.startDate && draft.endDate && tripDays === null && <p className="itinerary-warning" role="alert">El rango de fechas no es válido. Revisá el inicio y el final del viaje.</p>}
+          {tripDays !== null && <p className="itinerary-distance-note">Duración del viaje: {tripDays} {tripDays === 1 ? "día" : "días"}. Las paradas solo se pueden asignar dentro de ese período.</p>}
           <form className="add-stop-form" onSubmit={handleAddStop}>
             <label><span>Destino</span><select value={selectedDestinationSlug} onChange={event => { setSelectedDestinationSlug(event.target.value); setSelectedAttractionName(""); }} required><option value="">Elegí un destino</option>{DESTINATIONS.map(destination => <option value={destination.slug} key={destination.slug}>{destination.name}</option>)}</select></label>
             <label><span>Atractivo (opcional)</span><select value={selectedAttractionName} onChange={event => setSelectedAttractionName(event.target.value)} disabled={!selectedDestination}><option value="">Recorrido general del destino</option>{selectedDestination?.attractions.map(attraction => <option value={attraction.name} key={attraction.name}>{attraction.name}</option>)}</select></label>
-            <label className="day-field"><span>Día</span><input type="number" min="1" max="60" value={selectedDay} onChange={event => setSelectedDay(Number(event.target.value))} /></label>
+            <label className="day-field"><span>Día</span><input type="number" min="1" max={tripDays ?? 60} value={activeDay} onChange={event => setSelectedDay(Number(event.target.value))} /></label>
             <button type="submit" disabled={!selectedDestinationSlug}>Agregar parada</button>
           </form>
           {draft.items.length ? <div className="itinerary-days">{days.map(day => {
             const dayItems = draft.items.filter(item => item.day === day);
-            const distinctDestinations = new Set(dayItems.map(item => item.destinationSlug)).size;
+            const assessment = assessDay(dayItems, DESTINATIONS);
             return <section className="itinerary-day" key={day}><h3>Día {day}</h3>
-              {distinctDestinations > 1 && <p className="itinerary-warning">Este día combina {distinctDestinations} destinos distintos. Revisá los tiempos de traslado antes de confirmar el recorrido.</p>}
-              {dayItems.length > 3 && <p className="itinerary-warning">Hay {dayItems.length} paradas en esta jornada. Dejá margen para traslados, comidas e imprevistos.</p>}
-              <ol>{dayItems.map(item => <li key={item.id}><span>{stopLabel(item)}</span><label><span className="visually-hidden">Mover a otro día</span><input type="number" aria-label={"Día de " + stopLabel(item)} min="1" max="60" value={item.day} onChange={event => updateStopDay(item.id, Number(event.target.value))} /></label><button className="icon-action" type="button" onClick={() => removeStop(item.id)} aria-label={"Quitar " + stopLabel(item)}>Quitar</button></li>)}</ol>
+              {tripDays !== null && day > tripDays && <p className="itinerary-warning" role="alert">Esta jornada queda fuera de las fechas del viaje. Mové las paradas a un día entre 1 y {tripDays}.</p>}
+              {assessment.estimatedVisitMinutes > 480 && <p className="itinerary-warning">Las visitas suman {formatDuration(assessment.estimatedVisitMinutes)}. Superan una jornada turística de 8 horas, sin contar traslados ni comidas.</p>}
+              {assessment.longGeographicLegs.map(leg => <p className="itinerary-warning" key={leg.from + ":" + leg.to}>Entre {leg.from} y {leg.to} hay aproximadamente {Math.round(leg.distanceKm)} km en línea recta. El recorrido por carretera puede ser bastante mayor: verificá el traslado antes de mantener ambas paradas el mismo día.</p>)}
+              {dayItems.length > 4 && assessment.estimatedVisitMinutes <= 480 && <p className="itinerary-distance-note">Hay {dayItems.length} paradas. La cantidad por sí sola no determina si la jornada es viable; revisá distancias, horarios y descansos.</p>}
+              <p className="itinerary-metrics">Tiempo estimado de visitas: <strong>{formatDuration(assessment.estimatedVisitMinutes)}</strong>{assessment.totalStraightLineDistanceKm > 0.5 && <> · Distancia directa acumulada entre paradas: <strong>{Math.round(assessment.totalStraightLineDistanceKm)} km</strong></>}</p>
+              <ol>{dayItems.map(item => <li key={item.id}><span>{stopLabel(item)}</span><label><span className="visually-hidden">Mover a otro día</span><input type="number" aria-label={"Día de " + stopLabel(item)} min="1" max={tripDays ?? 60} value={item.day} onChange={event => updateStopDay(item.id, Math.min(tripDays ?? 60, Number(event.target.value)))} /></label><button className="icon-action" type="button" onClick={() => removeStop(item.id)} aria-label={"Quitar " + stopLabel(item)}>Quitar</button></li>)}</ol>
             </section>;
           })}</div> : <div className="workspace-empty compact"><h3>Tu itinerario está vacío</h3><p>Agregá destinos o atractivos y asignales el día en que pensás visitarlos.</p></div>}
+          <p className="itinerary-distance-note">Las duraciones de visita son orientativas y no incluyen traslados. Las distancias se calculan en línea recta entre coordenadas, no sobre rutas; no equivalen a kilómetros ni tiempos de conducción.</p>
           <label className="trip-notes"><span>Notas del viaje</span><textarea rows={3} value={draft.notes} onChange={event => updateDraft({ notes: event.target.value })} placeholder="Traslados pendientes, reservas, horarios a confirmar..." /></label>
           <div className="planner-actions">
             <button type="button" onClick={saveDraft} disabled={!draft.items.length}>Guardar viaje</button>

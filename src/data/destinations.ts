@@ -12,6 +12,9 @@ export interface Attraction {
   name: string;
   description: string;
   coordinates: Coordinates;
+  estimatedDurationMinutes?: number;
+  kind?: "point" | "route" | "area";
+  locality?: string;
   sourceUrl?: string;
 }
 
@@ -66,9 +69,9 @@ export const DESTINATIONS: Destination[] = [
       "En el Parque Nacional, circulá por caminos y senderos habilitados y respetá las indicaciones de guardaparques."
     ],
     attractions: [
-      { name: "Parque Nacional Tierra del Fuego", description: "Bosques, lagos, turberas y costa sobre el Canal Beagle; incluye senderos de distintas dificultades.", coordinates: { lat: -54.843, lng: -68.5 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
-      { name: "Bahía Lapataia", description: "Bahía y punto final de la Ruta Nacional 3 dentro del parque nacional.", coordinates: { lat: -54.855, lng: -68.535 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
-      { name: "Canal Beagle", description: "Desde el puerto salen navegaciones hacia islas y el faro Les Éclaireurs.", coordinates: { lat: -54.808, lng: -68.295 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/navegar-por-el-canal-de-beagle" }
+      { name: "Parque Nacional Tierra del Fuego", estimatedDurationMinutes: 300, kind: "area", locality: "Ushuaia / RN 3 sur", description: "Bosques, lagos, turberas y costa sobre el Canal Beagle; incluye senderos de distintas dificultades.", coordinates: { lat: -54.843, lng: -68.5 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
+      { name: "Bahía Lapataia", estimatedDurationMinutes: 60, kind: "point", locality: "Parque Nacional Tierra del Fuego", description: "Bahía y punto final de la Ruta Nacional 3 dentro del parque nacional.", coordinates: { lat: -54.855, lng: -68.535 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
+      { name: "Canal Beagle", estimatedDurationMinutes: 180, kind: "route", locality: "Puerto de Ushuaia", description: "Desde el puerto salen navegaciones hacia islas y el faro Les Éclaireurs.", coordinates: { lat: -54.808, lng: -68.295 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/navegar-por-el-canal-de-beagle" }
     ],
     officialSources: [
       { label: "Parque Nacional Tierra del Fuego", url: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
@@ -98,9 +101,9 @@ export const DESTINATIONS: Destination[] = [
       "Llevá protección contra viento y lluvia; la sensación térmica puede ser baja incluso en meses templados."
     ],
     attractions: [
-      { name: "Glaciar Perito Moreno", description: "Frente glaciar y circuito de pasarelas y miradores dentro del Parque Nacional Los Glaciares.", coordinates: { lat: -50.476, lng: -73.034 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/hacer-senderismo-y-trekking-en-el-calafate" },
-      { name: "Puerto Bajo de las Sombras", description: "Punto de embarque de algunas navegaciones y actividades guiadas en el entorno del glaciar.", coordinates: { lat: -50.49, lng: -73.05 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/caminar-sobre-el-glaciar-perito-moreno" },
-      { name: "Costanera del Lago Argentino", description: "Paseo junto al lago, cerca del área urbana de El Calafate.", coordinates: { lat: -50.34, lng: -72.25 } }
+      { name: "Glaciar Perito Moreno", estimatedDurationMinutes: 240, kind: "area", locality: "Parque Nacional Los Glaciares - sector sur", description: "Frente glaciar y circuito de pasarelas y miradores dentro del Parque Nacional Los Glaciares.", coordinates: { lat: -50.476, lng: -73.034 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/hacer-senderismo-y-trekking-en-el-calafate" },
+      { name: "Puerto Bajo de las Sombras", estimatedDurationMinutes: 150, kind: "point", locality: "Brazo Rico - sector del glaciar", description: "Punto de embarque de algunas navegaciones y actividades guiadas en el entorno del glaciar.", coordinates: { lat: -50.49, lng: -73.05 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/caminar-sobre-el-glaciar-perito-moreno" },
+      { name: "Costanera del Lago Argentino", estimatedDurationMinutes: 60, kind: "point", locality: "El Calafate", description: "Paseo junto al lago, cerca del área urbana de El Calafate.", coordinates: { lat: -50.34, lng: -72.25 } }
     ],
     officialSources: [
       { label: "Senderismo y trekking en El Calafate", url: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/hacer-senderismo-y-trekking-en-el-calafate" },
@@ -131,10 +134,10 @@ export const DESTINATIONS: Destination[] = [
       "En invierno, verificá el estado de rutas y el equipamiento requerido para conducir con nieve o hielo."
     ],
     attractions: [
-      { name: "Circuito Chico", description: "Recorrido panorámico entre bosques, lagos, penínsulas y miradores; puede llevar medio día o más.", coordinates: { lat: -41.07, lng: -71.53 }, sourceUrl: "https://barilocheturismo.gob.ar/es/circuito-chico" },
-      { name: "Cerro Campanario", description: "Miradores panorámicos accesibles a pie o por aerosilla, sujeto a operación y clima.", coordinates: { lat: -41.088, lng: -71.542 }, sourceUrl: "https://barilocheturismo.gob.ar/es/actividades-cerro-campanario" },
-      { name: "Centro Cívico", description: "Punto de referencia urbano frente al lago Nahuel Huapi.", coordinates: { lat: -41.133, lng: -71.31 } },
-      { name: "Cerro Catedral", description: "Centro de montaña con actividades cuya oferta cambia según la época del año.", coordinates: { lat: -41.166, lng: -71.44 }, sourceUrl: "https://www.barilocheturismo.gob.ar/es/actividades-cerros" }
+      { name: "Circuito Chico", estimatedDurationMinutes: 240, kind: "route", locality: "Circuito oeste de Bariloche", description: "Recorrido panorámico entre bosques, lagos, penínsulas y miradores; puede llevar medio día o más.", coordinates: { lat: -41.07, lng: -71.53 }, sourceUrl: "https://barilocheturismo.gob.ar/es/circuito-chico" },
+      { name: "Cerro Campanario", estimatedDurationMinutes: 90, kind: "point", locality: "Circuito Chico", description: "Miradores panorámicos accesibles a pie o por aerosilla, sujeto a operación y clima.", coordinates: { lat: -41.088, lng: -71.542 }, sourceUrl: "https://barilocheturismo.gob.ar/es/actividades-cerro-campanario" },
+      { name: "Centro Cívico", estimatedDurationMinutes: 60, kind: "point", locality: "Centro de Bariloche", description: "Punto de referencia urbano frente al lago Nahuel Huapi.", coordinates: { lat: -41.133, lng: -71.31 } },
+      { name: "Cerro Catedral", estimatedDurationMinutes: 240, kind: "area", locality: "Villa Catedral", description: "Centro de montaña con actividades cuya oferta cambia según la época del año.", coordinates: { lat: -41.166, lng: -71.44 }, sourceUrl: "https://www.barilocheturismo.gob.ar/es/actividades-cerros" }
     ],
     officialSources: [
       { label: "Circuito Chico", url: "https://barilocheturismo.gob.ar/es/circuito-chico" },
@@ -165,10 +168,10 @@ export const DESTINATIONS: Destination[] = [
       "En verano, los espacios de playa y estacionamiento pueden tener alta demanda."
     ],
     attractions: [
-      { name: "Lago Lácar y costanera", description: "Frente lacustre junto al centro de San Martín de los Andes.", coordinates: { lat: -40.16, lng: -71.36 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/recorrer-el-parque-nacional-lanin" },
-      { name: "Ruta de los Siete Lagos", description: "Tramo escénico de más de 96 km por la Ruta 40, con lagos y miradores.", coordinates: { lat: -40.29, lng: -71.5 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/conducir-por-la-ruta-de-los-siete-lagos" },
-      { name: "Quila Quina", description: "Área de playa y naturaleza sobre el lago Lácar; consultá acceso y servicios antes de ir.", coordinates: { lat: -40.18, lng: -71.46 } },
-      { name: "Parque Nacional Lanín", description: "Área protegida con bosques, lagos, senderos y actividades de montaña.", coordinates: { lat: -40.15, lng: -71.45 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/recorrer-el-parque-nacional-lanin" }
+      { name: "Lago Lácar y costanera", estimatedDurationMinutes: 90, kind: "point", locality: "San Martín de los Andes", description: "Frente lacustre junto al centro de San Martín de los Andes.", coordinates: { lat: -40.16, lng: -71.36 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/recorrer-el-parque-nacional-lanin" },
+      { name: "Ruta de los Siete Lagos", estimatedDurationMinutes: 360, kind: "route", locality: "RN 40 - San Martín de los Andes a Villa La Angostura", description: "Tramo escénico de más de 96 km por la Ruta 40, con lagos y miradores.", coordinates: { lat: -40.29, lng: -71.5 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/conducir-por-la-ruta-de-los-siete-lagos" },
+      { name: "Quila Quina", estimatedDurationMinutes: 180, kind: "area", locality: "Lago Lácar", description: "Área de playa y naturaleza sobre el lago Lácar; consultá acceso y servicios antes de ir.", coordinates: { lat: -40.18, lng: -71.46 } },
+      { name: "Parque Nacional Lanín", estimatedDurationMinutes: 240, kind: "area", locality: "San Martín de los Andes y alrededores", description: "Área protegida con bosques, lagos, senderos y actividades de montaña.", coordinates: { lat: -40.15, lng: -71.45 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/recorrer-el-parque-nacional-lanin" }
     ],
     officialSources: [
       { label: "Ruta de los Siete Lagos", url: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/conducir-por-la-ruta-de-los-siete-lagos" },
@@ -199,9 +202,9 @@ export const DESTINATIONS: Destination[] = [
       "Para ingresar a sectores del Parque Provincial Aconcagua, revisá permisos, temporadas y condiciones vigentes."
     ],
     attractions: [
-      { name: "Parque General San Martín", description: "Gran espacio verde urbano con accesos a miradores y áreas recreativas.", coordinates: { lat: -32.88, lng: -68.875 } },
-      { name: "Luján de Cuyo", description: "Zona vitivinícola con bodegas y viñedos que requieren consultar modalidades de visita.", coordinates: { lat: -33.039, lng: -68.876 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/mendoza" },
-      { name: "Parque Provincial Aconcagua - Horcones", description: "Acceso a senderos y miradores de montaña; las actividades y temporadas están reguladas.", coordinates: { lat: -32.653, lng: -70.067 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/hacer-trekking-en-la-cumbre-de-america" }
+      { name: "Parque General San Martín", estimatedDurationMinutes: 120, kind: "area", locality: "Ciudad de Mendoza", description: "Gran espacio verde urbano con accesos a miradores y áreas recreativas.", coordinates: { lat: -32.88, lng: -68.875 } },
+      { name: "Luján de Cuyo", estimatedDurationMinutes: 180, kind: "area", locality: "Luján de Cuyo", description: "Zona vitivinícola con bodegas y viñedos que requieren consultar modalidades de visita.", coordinates: { lat: -33.039, lng: -68.876 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/mendoza" },
+      { name: "Parque Provincial Aconcagua - Horcones", estimatedDurationMinutes: 240, kind: "area", locality: "Ruta Nacional 7 - Horcones", description: "Acceso a senderos y miradores de montaña; las actividades y temporadas están reguladas.", coordinates: { lat: -32.653, lng: -70.067 }, sourceUrl: "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/hacer-trekking-en-la-cumbre-de-america" }
     ],
     officialSources: [
       { label: "Turismo en Mendoza", url: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/mendoza" },
@@ -231,10 +234,10 @@ export const DESTINATIONS: Destination[] = [
       "Consultá el estado de rutas y pronósticos, especialmente si el itinerario incluye pasos de altura."
     ],
     attractions: [
-      { name: "Cafayate", description: "Localidad que funciona como base para bodegas y recorridos por la Quebrada de las Conchas.", coordinates: { lat: -26.072, lng: -65.976 } },
-      { name: "Quebrada de las Conchas", description: "Paisaje de formaciones rocosas sobre la RN 68, con paradas y senderos que deben recorrerse con cuidado.", coordinates: { lat: -25.87, lng: -65.75 }, sourceUrl: "https://experiencias.turismosalta.gov.ar/caminata-canon-del-paso-y-quebrada-de-las-conchas/" },
-      { name: "Cachi", description: "Pueblo de los Valles Calchaquíes conectado por la RN 40 y la RP 33.", coordinates: { lat: -25.12, lng: -66.16 }, sourceUrl: "https://turismosalta.gov.ar/images/uploads/mapapuna-andino.pdf" },
-      { name: "Molinos", description: "Localidad histórica dentro del circuito de los Valles Calchaquíes.", coordinates: { lat: -25.43, lng: -66.32 }, sourceUrl: "https://turismosalta.gov.ar/images/uploads/mapapuna-andino.pdf" }
+      { name: "Cafayate", estimatedDurationMinutes: 120, kind: "point", locality: "Cafayate", description: "Localidad que funciona como base para bodegas y recorridos por la Quebrada de las Conchas.", coordinates: { lat: -26.072, lng: -65.976 } },
+      { name: "Quebrada de las Conchas", estimatedDurationMinutes: 180, kind: "route", locality: "RN 68 - Cafayate y alrededores", description: "Paisaje de formaciones rocosas sobre la RN 68, con paradas y senderos que deben recorrerse con cuidado.", coordinates: { lat: -25.87, lng: -65.75 }, sourceUrl: "https://experiencias.turismosalta.gov.ar/caminata-canon-del-paso-y-quebrada-de-las-conchas/" },
+      { name: "Cachi", estimatedDurationMinutes: 120, kind: "point", locality: "Cachi", description: "Pueblo de los Valles Calchaquíes conectado por la RN 40 y la RP 33.", coordinates: { lat: -25.12, lng: -66.16 }, sourceUrl: "https://turismosalta.gov.ar/images/uploads/mapapuna-andino.pdf" },
+      { name: "Molinos", estimatedDurationMinutes: 90, kind: "point", locality: "Molinos", description: "Localidad histórica dentro del circuito de los Valles Calchaquíes.", coordinates: { lat: -25.43, lng: -66.32 }, sourceUrl: "https://turismosalta.gov.ar/images/uploads/mapapuna-andino.pdf" }
     ],
     officialSources: [
       { label: "Mapa turístico de Salta y Valles Calchaquíes", url: "https://turismosalta.gov.ar/images/uploads/mapapuna-andino.pdf" },
@@ -264,10 +267,10 @@ export const DESTINATIONS: Destination[] = [
       "Para excursiones a Salinas Grandes, verificá condiciones de ruta, altura y disponibilidad de transporte."
     ],
     attractions: [
-      { name: "Cerro de los Siete Colores", description: "Formación geológica emblemática que enmarca el pueblo; puede observarse desde distintos miradores.", coordinates: { lat: -23.741, lng: -65.496 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" },
-      { name: "Paseo Los Colorados", description: "Circuito peatonal de aproximadamente 3 km alrededor del pueblo.", coordinates: { lat: -23.74, lng: -65.51 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" },
-      { name: "Plaza 9 de Julio", description: "Plaza central y espacio de feria de artesanías y productos regionales.", coordinates: { lat: -23.746, lng: -65.499 } },
-      { name: "Mirador El Porito", description: "Pequeño ascenso para obtener una vista del pueblo y el cerro.", coordinates: { lat: -23.742, lng: -65.503 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" }
+      { name: "Cerro de los Siete Colores", estimatedDurationMinutes: 45, kind: "point", locality: "Purmamarca", description: "Formación geológica emblemática que enmarca el pueblo; puede observarse desde distintos miradores.", coordinates: { lat: -23.741, lng: -65.496 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" },
+      { name: "Paseo Los Colorados", estimatedDurationMinutes: 90, kind: "route", locality: "Purmamarca", description: "Circuito peatonal de aproximadamente 3 km alrededor del pueblo.", coordinates: { lat: -23.74, lng: -65.51 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" },
+      { name: "Plaza 9 de Julio", estimatedDurationMinutes: 45, kind: "point", locality: "Centro de Purmamarca", description: "Plaza central y espacio de feria de artesanías y productos regionales.", coordinates: { lat: -23.746, lng: -65.499 } },
+      { name: "Mirador El Porito", estimatedDurationMinutes: 45, kind: "point", locality: "Purmamarca", description: "Pequeño ascenso para obtener una vista del pueblo y el cerro.", coordinates: { lat: -23.742, lng: -65.503 }, sourceUrl: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" }
     ],
     officialSources: [
       { label: "Manual para guías de turismo de Jujuy", url: "https://www.turismo.jujuy.gob.ar/wp-content/uploads/Manual-para-Guias-Idoneos_v5.pdf" },
@@ -297,10 +300,10 @@ export const DESTINATIONS: Destination[] = [
       "Llevá agua, protección solar y repelente; seguí siempre los senderos habilitados."
     ],
     attractions: [
-      { name: "Garganta del Diablo", description: "Circuito de pasarelas sobre el río Iguazú; su habilitación depende de las condiciones del agua.", coordinates: { lat: -25.694, lng: -54.436 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
-      { name: "Paseo Superior", description: "Pasarelas elevadas con vistas a los saltos y al cañadón del río.", coordinates: { lat: -25.686, lng: -54.444 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
-      { name: "Paseo Inferior", description: "Circuito con pasarelas y escaleras que permite acercarse a distintos saltos.", coordinates: { lat: -25.692, lng: -54.448 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
-      { name: "Hito Tres Fronteras", description: "Paseo urbano en Puerto Iguazú con vistas hacia la confluencia de los ríos.", coordinates: { lat: -25.596, lng: -54.587 } }
+      { name: "Garganta del Diablo", estimatedDurationMinutes: 120, kind: "point", locality: "Parque Nacional Iguazú", description: "Circuito de pasarelas sobre el río Iguazú; su habilitación depende de las condiciones del agua.", coordinates: { lat: -25.694, lng: -54.436 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
+      { name: "Paseo Superior", estimatedDurationMinutes: 90, kind: "route", locality: "Parque Nacional Iguazú", description: "Pasarelas elevadas con vistas a los saltos y al cañadón del río.", coordinates: { lat: -25.686, lng: -54.444 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
+      { name: "Paseo Inferior", estimatedDurationMinutes: 120, kind: "route", locality: "Parque Nacional Iguazú", description: "Circuito con pasarelas y escaleras que permite acercarse a distintos saltos.", coordinates: { lat: -25.692, lng: -54.448 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
+      { name: "Hito Tres Fronteras", estimatedDurationMinutes: 60, kind: "point", locality: "Puerto Iguazú", description: "Paseo urbano en Puerto Iguazú con vistas hacia la confluencia de los ríos.", coordinates: { lat: -25.596, lng: -54.587 } }
     ],
     officialSources: [
       { label: "Actividades en el Parque Nacional Iguazú", url: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/actividades" },
@@ -331,10 +334,10 @@ export const DESTINATIONS: Destination[] = [
       "Verificá habilitación de prestadores para trekking, cabalgatas, canotaje y otras actividades de aventura."
     ],
     attractions: [
-      { name: "Córdoba capital", description: "Base urbana con patrimonio histórico, museos y conexiones hacia los corredores serranos.", coordinates: { lat: -31.4167, lng: -64.1833 } },
-      { name: "Río Ceballos y Dique La Quebrada", description: "Área de Sierras Chicas con embalse y propuestas de senderismo y actividades náuticas.", coordinates: { lat: -31.17, lng: -64.32 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" },
-      { name: "Estancia Jesuítica de Jesús María", description: "Parte del conjunto de estancias jesuíticas declarado Patrimonio Mundial.", coordinates: { lat: -30.981, lng: -64.094 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" },
-      { name: "Colonia Caroya", description: "Localidad con tradición gastronómica y vitivinícola en el corredor de Sierras Chicas.", coordinates: { lat: -31.016, lng: -64.092 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" }
+      { name: "Córdoba capital", estimatedDurationMinutes: 180, kind: "area", locality: "Ciudad de Córdoba", description: "Base urbana con patrimonio histórico, museos y conexiones hacia los corredores serranos.", coordinates: { lat: -31.4167, lng: -64.1833 } },
+      { name: "Río Ceballos y Dique La Quebrada", estimatedDurationMinutes: 150, kind: "area", locality: "Río Ceballos - Sierras Chicas", description: "Área de Sierras Chicas con embalse y propuestas de senderismo y actividades náuticas.", coordinates: { lat: -31.17, lng: -64.32 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" },
+      { name: "Estancia Jesuítica de Jesús María", estimatedDurationMinutes: 90, kind: "point", locality: "Jesús María", description: "Parte del conjunto de estancias jesuíticas declarado Patrimonio Mundial.", coordinates: { lat: -30.981, lng: -64.094 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" },
+      { name: "Colonia Caroya", estimatedDurationMinutes: 120, kind: "area", locality: "Colonia Caroya", description: "Localidad con tradición gastronómica y vitivinícola en el corredor de Sierras Chicas.", coordinates: { lat: -31.016, lng: -64.092 }, sourceUrl: "https://cordobaturismo.gov.ar/sierras-chicas_/" }
     ],
     officialSources: [
       { label: "Sierras Chicas - Córdoba Turismo", url: "https://cordobaturismo.gov.ar/sierras-chicas_/" },
@@ -364,10 +367,10 @@ export const DESTINATIONS: Destination[] = [
       "Para visitar la Reserva Natural del Puerto o Laguna de los Padres, consultá accesos y recomendaciones locales."
     ],
     attractions: [
-      { name: "Rambla y Casino Central", description: "Paseo costero y conjunto arquitectónico emblemático de la ciudad.", coordinates: { lat: -38.002, lng: -57.542 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
-      { name: "Puerto de Mar del Plata", description: "Zona portuaria con gastronomía de productos del mar y paseos cercanos.", coordinates: { lat: -38.05, lng: -57.53 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
-      { name: "Reserva Natural del Puerto", description: "Área natural con pasarelas y observación de ambientes costeros.", coordinates: { lat: -38.08, lng: -57.53 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
-      { name: "Laguna de los Padres", description: "Entorno natural para paseos y actividades al aire libre al oeste de la ciudad.", coordinates: { lat: -37.934, lng: -57.733 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" }
+      { name: "Rambla y Casino Central", estimatedDurationMinutes: 90, kind: "point", locality: "Centro costero de Mar del Plata", description: "Paseo costero y conjunto arquitectónico emblemático de la ciudad.", coordinates: { lat: -38.002, lng: -57.542 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
+      { name: "Puerto de Mar del Plata", estimatedDurationMinutes: 90, kind: "area", locality: "Puerto de Mar del Plata", description: "Zona portuaria con gastronomía de productos del mar y paseos cercanos.", coordinates: { lat: -38.05, lng: -57.53 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
+      { name: "Reserva Natural del Puerto", estimatedDurationMinutes: 90, kind: "area", locality: "Puerto de Mar del Plata", description: "Área natural con pasarelas y observación de ambientes costeros.", coordinates: { lat: -38.08, lng: -57.53 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" },
+      { name: "Laguna de los Padres", estimatedDurationMinutes: 150, kind: "area", locality: "Laguna de los Padres", description: "Entorno natural para paseos y actividades al aire libre al oeste de la ciudad.", coordinates: { lat: -37.934, lng: -57.733 }, sourceUrl: "https://www.turismomardelplata.gob.ar/cien_cosas_mdp/" }
     ],
     officialSources: [
       { label: "Turismo Mar del Plata - La ciudad", url: "https://www.turismomardelplata.gob.ar/asp/sp/la-ciudad.htm" },

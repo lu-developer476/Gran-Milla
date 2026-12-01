@@ -6,6 +6,21 @@ interface DestinationDetailProps {
   destination: Destination;
 }
 
+function formatVisitDuration(minutes?: number): string | null {
+  if (!minutes || minutes <= 0) return null;
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+  if (!hours) return minutes + " min";
+  return remaining ? hours + " h " + remaining + " min" : hours + " h";
+}
+
+function attractionKindLabel(kind?: "point" | "route" | "area"): string | null {
+  if (kind === "route") return "Circuito o recorrido";
+  if (kind === "area") return "Área o parque";
+  if (kind === "point") return "Punto de interés";
+  return null;
+}
+
 export default function DestinationDetail({ destination }: DestinationDetailProps) {
   const { isFavorite, toggleFavorite } = useTravel();
   const destinationFavorite = { type: "destination" as const, destinationSlug: destination.slug };
@@ -71,6 +86,13 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
                   <div>
                     <h3>{attraction.name}</h3>
                     <p>{attraction.description}</p>
+                    {(attraction.estimatedDurationMinutes || attraction.kind || attraction.locality) && (
+                      <p className="attraction-meta">
+                        {attractionKindLabel(attraction.kind) && <span>{attractionKindLabel(attraction.kind)}</span>}
+                        {formatVisitDuration(attraction.estimatedDurationMinutes) && <span>Visita orientativa: {formatVisitDuration(attraction.estimatedDurationMinutes)}</span>}
+                        {attraction.locality && <span>Zona: {attraction.locality}</span>}
+                      </p>
+                    )}
                   </div>
                   <div className="attraction-links">
                     <button className="favorite-inline" type="button" aria-pressed={attractionSaved} onClick={() => toggleFavorite(attractionFavorite)}>{attractionSaved ? "♥ Guardado" : "♡ Guardar atractivo"}</button>
@@ -123,8 +145,9 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
             ))}
           </ul>
           <p className="source-note">
-            Las duraciones, temporadas y perfiles de gasto de esta guía son referencias editoriales
-            iniciales, no promesas ni cotizaciones. Confirmá la información vigente con cada fuente.
+            Las duraciones de visita y temporadas son referencias editoriales, no horarios ni datos
+            operativos verificados. No incluyen traslados. Confirmá accesos, reservas, horarios y
+            condiciones vigentes con las fuentes oficiales antes de viajar.
           </p>
         </section>
       </div>

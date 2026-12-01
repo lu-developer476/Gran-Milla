@@ -15,10 +15,12 @@ Gran Milla es una aplicación web desarrollada con **React + TypeScript + Vite**
 - Planificador por días con fechas, cantidad de viajeros y notas.
 - Itinerarios guardables, recuperables, exportables a texto e imprimibles como PDF.
 - Lista de preparativos por viaje, editable y persistente, con progreso de tareas.
-- Avisos cuando un día combina destinos distintos o acumula demasiadas paradas.
+- Evaluación orientativa de jornadas por duración de visitas y distancia geográfica entre paradas.
+- Validación de la cantidad de días del itinerario frente a las fechas del viaje.
+- Duraciones de visita y tipo de atractivo (punto, área o circuito), con aclaración de que no incluyen traslados.
 - Formulario de contacto y envío de itinerarios por correo mediante FormSubmit.
 
-> El perfil de gasto y las duraciones son referencias editoriales, no cotizaciones. La información operativa puede cambiar; cada viajero debe verificarla en las fuentes oficiales antes de salir.
+> Las duraciones de visita son estimaciones editoriales y no incluyen traslados. Las distancias del planificador son geográficas en línea recta, no distancias viales ni tiempos de conducción. Los horarios, tarifas, accesos, reservas y condiciones operativas deben verificarse con las fuentes oficiales antes de viajar.
 
 ## Stack
 
