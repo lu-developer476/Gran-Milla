@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import About from "./about";
 import DestinationsExplorer from "./components/DestinationsExplorer";
 import DestinationDetail from "./components/DestinationDetail";
+import ContactForm from "./components/ContactForm";
 import { DESTINATIONS } from "./data/destinations";
 
 type Route =
@@ -118,6 +119,17 @@ export default function App() {
                   <p>Confirmá accesos, horarios y condiciones antes de cada salida.</p>
                 </article>
               </div>
+            </section>
+
+            <section className="contact-section glass-card" aria-labelledby="contact-title">
+              <p className="eyebrow">Estamos para orientarte</p>
+              <h2 id="contact-title">Contacto</h2>
+              <p className="contact-intro">
+                ¿Tenés una consulta sobre un destino? Dejanos tu mensaje. Este formulario todavía
+                es una demostración y no transmite datos; la conexión de contacto se incorporará
+                en una etapa posterior.
+              </p>
+              <ContactForm />
             </section>
           </>
         )}
