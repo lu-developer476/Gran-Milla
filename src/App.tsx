@@ -119,7 +119,7 @@ export default function App() {
             <header className="hero glass-card">
               <div className="hero-copy">
                 <p className="eyebrow">Tu próximo viaje te espera</p>
-                <h1>El viaje empieza cuando encontrás tu próximo destino.</h1>
+                <h1>Encontrá tu próximo destino</h1>
                 <p className="hero-lead">
                   Descubrí regiones, paisajes y experiencias de Argentina. Compará destinos,
                   consultá información práctica y empezá a imaginar tu recorrido.
@@ -202,7 +202,6 @@ export default function App() {
               </button>
             </div>
             {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
-            <small>Tu correo se utilizará para gestionar tu solicitud de novedades y promociones.</small>
           </form>
           <p className="footer-copyright"><strong>©</strong> 2026 Gran Milla S.R.L. - <strong>Todos los derechos reservados.</strong></p>
           <nav className="footer-legal" aria-label="Información legal">
