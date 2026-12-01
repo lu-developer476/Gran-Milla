@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import About from "./about";
 import DestinationsExplorer from "./components/DestinationsExplorer";
 import DestinationDetail from "./components/DestinationDetail";
 import TravelWorkspace from "./components/TravelWorkspace";
 import { DESTINATIONS } from "./data/destinations";
+
+const NEWSLETTER_EMAIL = "contacto@agenciagranmilla.com";
 
 type Route =
   | { page: "home" }
@@ -26,6 +28,36 @@ function readRoute(): Route {
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => readRoute());
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState("");
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
+
+  async function handleNewsletterSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNewsletterSubmitting(true);
+    setNewsletterStatus("");
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/" + NEWSLETTER_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          email: newsletterEmail.trim(),
+          _replyto: newsletterEmail.trim(),
+          _subject: "Solicitud de suscripción a promociones de Gran Milla",
+          _template: "table",
+          message: "La siguiente dirección solicitó recibir novedades y promociones de Gran Milla: " + newsletterEmail.trim()
+        })
+      });
+      const result = await response.json().catch(() => ({})) as { success?: boolean | string; message?: string };
+      if (!response.ok || result.success === false || result.success === "false") throw new Error(result.message || "No se pudo registrar la solicitud.");
+      setNewsletterStatus("¡Gracias! Recibimos tu solicitud. Te contactaremos para confirmar la suscripción.");
+      setNewsletterEmail("");
+    } catch {
+      setNewsletterStatus("No pudimos enviar tu solicitud. Intentá nuevamente más tarde.");
+    } finally {
+      setNewsletterSubmitting(false);
+    }
+  }
 
   useEffect(() => {
     if (!window.location.hash) {
@@ -59,7 +91,7 @@ export default function App() {
       return;
     }
 
-    document.title = route.page === "about" ? "Quiénes somos | Gran Milla" : route.page === "travel" ? "Mi viaje | Gran Milla" : "Gran Milla | Descubrí Argentina";
+    document.title = route.page === "about" ? "Contacto | Gran Milla" : route.page === "travel" ? "Mi viaje | Gran Milla" : "Gran Milla | Descubrí Argentina";
   }, [route]);
 
   const selectedDestination =
@@ -71,14 +103,13 @@ export default function App() {
     <div className="page-shell">
       <header className="site-header">
         <a className="site-brand" href="#/" aria-label="Gran Milla, volver al inicio">
-          <img src="/logo.png" alt="" width="48" height="48" />
-          <span>Gran Milla</span>
+          <img src="/logo.png" alt="Gran Milla" width="68" height="68" />
         </a>
         <nav className="site-nav" aria-label="Navegación principal">
           <a href="#/">Inicio</a>
           <a href="#/destinos">Destinos</a>
           <a href="#/mi-viaje">Mi viaje</a>
-          <a href="#/about">Quiénes somos</a>
+          <a href="#/about">Contacto</a>
         </nav>
       </header>
 
@@ -87,16 +118,13 @@ export default function App() {
           <>
             <header className="hero glass-card">
               <div className="hero-copy">
-                <p className="eyebrow">Argentina, kilómetro a kilómetro</p>
+                <p className="eyebrow">Tu próximo viaje te espera</p>
                 <h1>El viaje empieza cuando encontrás tu próximo destino.</h1>
                 <p className="hero-lead">
                   Descubrí regiones, paisajes y experiencias de Argentina. Compará destinos,
                   consultá información práctica y empezá a imaginar tu recorrido.
                 </p>
                 <a className="primary-link" href="#destinos">Explorar destinos <span aria-hidden="true">↓</span></a>
-              </div>
-              <div className="hero-brand-image">
-                <img src="/logo.png" alt="Identidad visual de Gran Milla" width="220" height="220" fetchPriority="high" />
               </div>
             </header>
 
@@ -132,18 +160,12 @@ export default function App() {
                 </article>
               </div>
             </section>
-
-
           </>
         )}
 
         {route.page === "about" && <About />}
-
         {route.page === "travel" && <TravelWorkspace />}
-
-        {route.page === "destination" && selectedDestination && (
-          <DestinationDetail destination={selectedDestination} />
-        )}
+        {route.page === "destination" && selectedDestination && <DestinationDetail destination={selectedDestination} />}
 
         {route.page === "destination" && !selectedDestination && (
           <section className="not-found glass-card">
@@ -162,10 +184,34 @@ export default function App() {
         )}
 
         <footer className="site-footer glass-card" aria-label="Pie de página">
-          <p>
-            <span className="text-cyber-gold">©</span> {new Date().getFullYear()} Gran Milla ·
-            Guías para descubrir Argentina · Información sujeta a actualización
-          </p>
+          <form className="newsletter-bar" onSubmit={handleNewsletterSubmit}>
+            <label htmlFor="newsletter-email">No te pierdas ninguna promoción</label>
+            <div className="newsletter-controls">
+              <input
+                id="newsletter-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="Ingresá tu correo electrónico"
+                value={newsletterEmail}
+                onChange={(event) => setNewsletterEmail(event.target.value)}
+                required
+              />
+              <button type="submit" disabled={newsletterSubmitting}>
+                {newsletterSubmitting ? "Enviando..." : "Suscribirme"}
+              </button>
+            </div>
+            {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
+            <small>Tu correo se utilizará para gestionar tu solicitud de novedades y promociones.</small>
+          </form>
+          <p className="footer-copyright"><strong>©</strong> 2026 Gran Milla S.R.L. - <strong>Todos los derechos reservados.</strong></p>
+          <nav className="footer-legal" aria-label="Información legal">
+            <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/texact.htm" target="_blank" rel="noreferrer">Ley 24.240</a>
+            <a href="https://almundo.com.ar/legales/condiciones-generales" target="_blank" rel="noreferrer">Condiciones generales</a>
+            <a href="https://almundo.com.ar/legales/politica-de-seguridad" target="_blank" rel="noreferrer">Política de seguridad</a>
+            <a href="https://almundo.com.ar/legales/politica-de-privacidad" target="_blank" rel="noreferrer">Política de privacidad</a>
+            <a href="https://almundo.com.ar/legales/politica-de-uso-del-sitio" target="_blank" rel="noreferrer">Términos y condiciones del uso del sitio</a>
+          </nav>
         </footer>
       </main>
     </div>
