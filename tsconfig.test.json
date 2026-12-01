@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "tests/.compiled",
+    "types": []
+  },
+  "include": [
+    "src/data/destinations.ts",
+    "src/utils/itinerary.ts",
+    "src/utils/destinations.ts",
+    "src/utils/favorites.ts"
+  ]
+}
