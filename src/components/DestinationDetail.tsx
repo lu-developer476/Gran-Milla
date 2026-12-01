@@ -133,10 +133,6 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
         <section className="official-sources">
           <p className="eyebrow">Información para verificar</p>
           <h2>Fuentes oficiales</h2>
-          <p>
-            Usá estos sitios para confirmar accesos, horarios, tarifas, condiciones de senderos y
-            servicios. Los datos operativos pueden cambiar.
-          </p>
           <ul>
             {destination.officialSources.map((source) => (
               <li key={source.url}>
@@ -144,11 +140,6 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
               </li>
             ))}
           </ul>
-          <p className="source-note">
-            Las duraciones de visita y temporadas son referencias editoriales, no horarios ni datos
-            operativos verificados. No incluyen traslados. Confirmá accesos, reservas, horarios y
-            condiciones vigentes con las fuentes oficiales antes de viajar.
-          </p>
         </section>
       </div>
     </article>

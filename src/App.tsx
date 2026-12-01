@@ -119,7 +119,7 @@ export default function App() {
             <header className="hero glass-card">
               <div className="hero-copy">
                 <p className="eyebrow">Tu próximo viaje te espera</p>
-                <h1>Encontrá tu próximo destino</h1>
+                <h1>Encontrá tu siguiente destino</h1>
                 <p className="hero-lead">
                   Compará destinos, consultá información práctica y empezá a imaginar tu recorrido.
                 </p>
@@ -129,7 +129,6 @@ export default function App() {
 
             <section className="intro-strip glass-card">
               <div>
-                <p className="eyebrow">Viajar con más contexto</p>
                 <h2>Inspiración para elegir. Información para decidir.</h2>
               </div>
               <p>
@@ -142,7 +141,6 @@ export default function App() {
             <DestinationsExplorer />
 
             <section className="route-section glass-card">
-              <p className="eyebrow">Una forma de viajar</p>
               <h2>El camino también forma parte del destino</h2>
               <div className="travel-options-grid">
                 <article className="travel-option-card">
