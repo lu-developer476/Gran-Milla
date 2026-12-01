@@ -684,3 +684,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .newsletter-controls { flex-direction:column; }
   .newsletter-controls button { width:100%; }
 }
+
+@media (max-width:760px) {
+  .intro-strip h2 {
+    white-space:nowrap;
+    font-size:clamp(.6rem,2vw,1.15rem);
+  }
+}
