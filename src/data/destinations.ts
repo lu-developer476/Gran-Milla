@@ -1,6 +1,6 @@
 export type Region = "Patagonia" | "Cuyo" | "Norte" | "Litoral" | "Centro" | "Costa Atlántica";
 export type Season = "Verano" | "Otoño" | "Invierno" | "Primavera";
-export type TravelStyle = "Naturaleza" | "Aventura" | "Cultura" | "Gastronomía" | "Descanso" | "Familia";
+export type TravelStyle = "Naturaleza" | "Aventura" | "Cultura" | "Gastronomía" | "Descanso" | "Familia" | "Fotografía";
 export type BudgetProfile = "Económico" | "Intermedio" | "Alto";
 
 export interface Coordinates {
@@ -39,7 +39,7 @@ export interface Destination {
 
 export const REGIONS: Region[] = ["Patagonia", "Cuyo", "Norte", "Litoral", "Centro", "Costa Atlántica"];
 export const SEASONS: Season[] = ["Verano", "Otoño", "Invierno", "Primavera"];
-export const TRAVEL_STYLES: TravelStyle[] = ["Naturaleza", "Aventura", "Cultura", "Gastronomía", "Descanso", "Familia"];
+export const TRAVEL_STYLES: TravelStyle[] = ["Naturaleza", "Aventura", "Cultura", "Gastronomía", "Descanso", "Familia", "Fotografía"];
 export const BUDGET_PROFILES: BudgetProfile[] = ["Económico", "Intermedio", "Alto"];
 
 export const DESTINATIONS: Destination[] = [
@@ -66,7 +66,7 @@ export const DESTINATIONS: Destination[] = [
       "En el Parque Nacional, circulá por caminos y senderos habilitados y respetá las indicaciones de guardaparques."
     ],
     attractions: [
-      { name: "Parque Nacional Tierra del Fuego", description: "Bosques, lagos, turberas y costa sobre el Canal Beagle; incluye senderos de distintas dificultades.", coordinates: { lat: -54.843, lng: -68. fifty }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
+      { name: "Parque Nacional Tierra del Fuego", description: "Bosques, lagos, turberas y costa sobre el Canal Beagle; incluye senderos de distintas dificultades.", coordinates: { lat: -54.843, lng: -68.5 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
       { name: "Bahía Lapataia", description: "Bahía y punto final de la Ruta Nacional 3 dentro del parque nacional.", coordinates: { lat: -54.855, lng: -68.535 }, sourceUrl: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-tierra-del-fuego/actividades" },
       { name: "Canal Beagle", description: "Desde el puerto salen navegaciones hacia islas y el faro Les Éclaireurs.", coordinates: { lat: -54.808, lng: -68.295 }, sourceUrl: "https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/navegar-por-el-canal-de-beagle" }
     ],
