@@ -69,7 +69,7 @@ export default function TravelWorkspace() {
   return (
     <article className="travel-workspace">
       <header className="workspace-hero glass-card">
-        <div><p className="eyebrow">Tu recorrido, en un solo lugar</p><h1>Mi viaje</h1><p className="hero-lead">Guardá lugares que te interesan, organizá cada jornada y compartí tu plan con Gran Milla. Todo queda guardado en este navegador.</p></div>
+        <div><p className="eyebrow">Tu recorrido, en un solo lugar</p><h1>Mi viaje</h1><p className="hero-lead">Guardá lugares que te interesan, organizá cada jornada y compartí tu plan con Gran Milla.</p></div>
         <div className="workspace-stats" aria-label="Resumen de tu viaje">
           <div><strong>{favorites.length}</strong><span>Favoritos</span></div><div><strong>{draft.items.length}</strong><span>Paradas</span></div><div><strong>{trips.length}</strong><span>Viajes guardados</span></div>
         </div>
@@ -125,7 +125,6 @@ export default function TravelWorkspace() {
             <button type="button" className="secondary-action" onClick={() => window.print()} disabled={!draft.items.length}>Imprimir / PDF</button>
             <button type="button" className="text-action" onClick={createNewTrip}>Nuevo viaje</button>
           </div>
-          <p className="storage-note">Los cambios se guardan automáticamente en el almacenamiento local de este navegador. No se sincronizan entre dispositivos.</p>
         </section>
       </div>
 
@@ -142,7 +141,7 @@ export default function TravelWorkspace() {
         {trips.length ? <div className="saved-trips-grid">{trips.map((trip: SavedTrip) => <article className="saved-trip-card" key={trip.id}>
           <div><h3>{trip.title}</h3><p>{trip.items.length} paradas · {trip.travelers} viajeros</p><span>Guardado el {formatSavedDate(trip.savedAt)}</span></div>
           <div className="saved-trip-actions"><button type="button" onClick={() => loadTrip(trip)}>Abrir</button><button type="button" className="text-action" onClick={() => deleteTrip(trip.id)}>Eliminar</button></div>
-        </article>)}</div> : <p className="section-description">Cuando guardes un itinerario, va a aparecer acá para que puedas recuperarlo y seguir editándolo.</p>}
+        </article>)}</div> : <p className="section-description saved-trips-description">Cuando guardes un itinerario, va a aparecer acá para que puedas recuperarlo y seguir editándolo.</p>}
       </section>
       <ContactForm itinerarySummary={draft.items.length ? itinerarySummary : ""} />
     </article>

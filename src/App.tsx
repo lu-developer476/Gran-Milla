@@ -121,8 +121,7 @@ export default function App() {
                 <p className="eyebrow">Tu próximo viaje te espera</p>
                 <h1>Encontrá tu próximo destino</h1>
                 <p className="hero-lead">
-                  Descubrí regiones, paisajes y experiencias de Argentina. Compará destinos,
-                  consultá información práctica y empezá a imaginar tu recorrido.
+                  Compará destinos, consultá información práctica y empezá a imaginar tu recorrido.
                 </p>
                 <a className="primary-link" href="#destinos">Explorar destinos <span aria-hidden="true">↓</span></a>
               </div>
@@ -185,7 +184,7 @@ export default function App() {
 
         <footer className="site-footer glass-card" aria-label="Pie de página">
           <form className="newsletter-bar" onSubmit={handleNewsletterSubmit}>
-            <label htmlFor="newsletter-email">No te pierdas ninguna promoción</label>
+            <label htmlFor="newsletter-email">Newsletter</label>
             <div className="newsletter-controls">
               <input
                 id="newsletter-email"

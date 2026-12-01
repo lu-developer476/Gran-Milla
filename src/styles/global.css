@@ -791,3 +791,76 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: .82rem;
   }
 }
+
+
+/* Ajustes de textos, horarios y redes sociales */
+.saved-trips-description,
+.workspace-contact-description {
+  width: 100%;
+  max-width: none;
+}
+.contact-detail-value {
+  color: #94602e;
+  font-size: clamp(.82rem, 1.35vw, 1rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.contact-hours {
+  max-width: 100%;
+}
+.contact-hours-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .55rem 1.2rem;
+  flex-wrap: nowrap;
+  width: 100%;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding: .2rem 0;
+}
+.contact-hours-line h3,
+.contact-hours-line p {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.contact-hours-line h3 {
+  font-size: 1rem;
+}
+.contact-hours-line p {
+  color: var(--ink-700);
+}
+.contact-social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 1rem 0 1.5rem;
+}
+.contact-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: #94602e;
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.contact-social-links a:hover {
+  color: var(--ocre-400);
+  text-decoration: underline;
+}
+.contact-social-links svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+@media (max-width: 760px) {
+  .contact-hours-line {
+    justify-content: flex-start;
+    font-size: .78rem;
+  }
+  .contact-hours-line h3 {
+    font-size: .88rem;
+  }
+}

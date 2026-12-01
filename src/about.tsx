@@ -10,11 +10,11 @@ export default function About() {
       <div className="contact-details-grid">
         <article className="contact-detail-card">
           <span className="contact-detail-label">Atención telefónica</span>
-          <a href="tel:08102225500">0810.222.5500</a>
+          <a href="tel:08102225500">0810-222-5500</a>
         </article>
         <article className="contact-detail-card">
-          <span className="contact-detail-label">WhatsApp</span>
-          <a href="https://wa.me/541199999995" target="_blank" rel="noreferrer">+54 11 9999 9995</a>
+          <span className="contact-detail-label">Línea alternativa</span>
+          <span className="contact-detail-value">+54 11 9999-9995</span>
         </article>
         <article className="contact-detail-card">
           <span className="contact-detail-label">Correo electrónico</span>
@@ -22,11 +22,23 @@ export default function About() {
         </article>
       </div>
 
-      <section className="contact-hours" aria-labelledby="contact-hours-title">
-        <h3 id="contact-hours-title">Horarios de atención</h3>
-        <p><strong>Lunes a viernes:</strong> 9:00 a 18:00 h.</p>
-        <p><strong>Sábados, domingos y feriados:</strong> cerrado.</p>
+      <section className="contact-hours" aria-label="Horarios de atención">
+        <div className="contact-hours-line">
+          <h3>Horarios de atención</h3>
+          <p><strong>Lunes a viernes:</strong> 9:00 a 18:00</p>
+          <p><strong>Sábados, domingos y feriados:</strong> cerrado.</p>
+        </div>
       </section>
+      <nav className="contact-social-links" aria-label="Redes sociales">
+        <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path fill="currentColor" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.1H3.3V9.4Zm6.1 0H13v1.5h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.7v5.8h-3.8v-5.1c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7v5.2H9.4V9.4Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </nav>
 
       <section className="contact-faq" aria-labelledby="contact-faq-title">
         <h3 id="contact-faq-title">Preguntas frecuentes</h3>

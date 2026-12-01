@@ -61,7 +61,7 @@ export default function ContactForm({ itinerarySummary = "" }: ContactFormProps)
       <div>
         <p className="eyebrow">Hablemos de tu recorrido</p>
         <h2 id="workspace-contact-title">Enviar una consulta o tu itinerario</h2>
-        <p className="section-description">Las consultas llegan al correo de Gran Milla. Al compartir tu itinerario se incluirán las fechas, cantidad de viajeros y paradas que organizaste.</p>
+        <p className="section-description workspace-contact-description">Las consultas llegan al correo de Gran Milla. Al compartir tu itinerario se incluirán las fechas, cantidad de viajeros y paradas que organizaste.</p>
       </div>
       <form className="form workspace-form" onSubmit={handleSubmit}>
         <div className="workspace-form-grid">
