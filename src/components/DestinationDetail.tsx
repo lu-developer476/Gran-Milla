@@ -66,7 +66,12 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
                     <h3>{attraction.name}</h3>
                     <p>{attraction.description}</p>
                   </div>
-                  <a href={mapLink} target="_blank" rel="noreferrer">Ver ubicación ↗</a>
+                  <div className="attraction-links">
+                    <a href={mapLink} target="_blank" rel="noreferrer">Ver ubicación ↗</a>
+                    {attraction.sourceUrl && (
+                      <a href={attraction.sourceUrl} target="_blank" rel="noreferrer">Información oficial ↗</a>
+                    )}
+                  </div>
                 </article>
               );
             })}
