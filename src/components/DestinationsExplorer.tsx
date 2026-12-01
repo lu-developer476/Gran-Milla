@@ -62,10 +62,9 @@ export default function DestinationsExplorer() {
       <div className="destinations-heading">
         <div>
           <p className="eyebrow">Elegí tu próximo recorrido</p>
-          <h2 id="destinations-title">Destinos destacados</h2>
+          <h2 id="destinations-title">Destacados</h2>
           <p className="section-description">
-            Explorá por región, temporada, estilo de viaje o perfil de gasto. Cada ficha reúne
-            atractivos, recomendaciones y fuentes oficiales para seguir investigando.
+            Explorá por región, temporada, estilo de viaje o perfil de gasto. Cada ficha reúne atractivos, recomendaciones y fuentes oficiales para seguir investigando.
           </p>
         </div>
         <span className="results-count" aria-live="polite">
@@ -123,9 +122,7 @@ export default function DestinationsExplorer() {
       </div>
 
       <p className="filter-disclaimer">
-        El perfil de gasto es orientativo y compara el costo relativo habitual del destino; no es
-        una cotización. La temporada recomendada tampoco garantiza disponibilidad o condiciones
-        climáticas favorables: verificá siempre la información antes de viajar.
+        La temporada recomendada tampoco garantiza disponibilidad o condiciones climáticas favorables: verificá siempre la información antes de viajar.
       </p>
 
       {filteredDestinations.length > 0 ? (
