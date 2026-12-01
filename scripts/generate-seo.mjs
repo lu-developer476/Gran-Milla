@@ -13,19 +13,33 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^{}()|[\]\\]/g, "\\$&");
+function upsertMeta(html, attribute, key, value) {
+  const prefix = '<meta ' + attribute + '="' + key + '"';
+  const replacement = '<meta ' + attribute + '="' + key + '" content="' + escapeHtml(value) + '" />';
+  const start = html.indexOf(prefix);
+  if (start === -1) return html.replace("</head>", "  " + replacement + "\n</head>");
+  const end = html.indexOf(">", start);
+  return html.slice(0, start) + replacement + html.slice(end + 1);
 }
 
-function upsertMeta(html, attribute, key, value) {
-  const pattern = new RegExp(`<meta\\s+(?:name|property)=["']${escapeRegExp(key)}["'][^>]*>`, "i");
-  const replacement = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
-  return pattern.test(html) ? html.replace(pattern, replacement) : html.replace("</head>", `  ${replacement}\\n</head>`);
+function withoutCanonical(html) {
+  const start = html.indexOf('<link rel="canonical"');
+  if (start === -1) return html;
+  const end = html.indexOf(">", start);
+  return html.slice(0, start) + html.slice(end + 1);
 }
 
 function renderPage(page) {
-  const canonicalUrl = manifest.baseUrl.replace(/\\/$/, "") + page.path;
-  let html = baseHtml.replace(/<title>[\\s\\S]*?<\\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+  const baseUrl = manifest.baseUrl.endsWith("/")
+    ? manifest.baseUrl.slice(0, -1)
+    : manifest.baseUrl;
+  const canonicalUrl = baseUrl + page.path;
+  const titleStart = baseHtml.indexOf("<title>");
+  const titleEnd = baseHtml.indexOf("</title>", titleStart);
+  let html = baseHtml.slice(0, titleStart)
+    + "<title>" + escapeHtml(page.title) + "</title>"
+    + baseHtml.slice(titleEnd + "</title>".length);
+
   html = upsertMeta(html, "name", "description", page.description);
   html = upsertMeta(html, "name", "robots", page.noIndex ? "noindex,follow" : "index,follow");
   html = upsertMeta(html, "property", "og:type", "website");
@@ -34,24 +48,27 @@ function renderPage(page) {
   html = upsertMeta(html, "property", "og:title", page.title);
   html = upsertMeta(html, "property", "og:description", page.description);
   html = upsertMeta(html, "property", "og:url", canonicalUrl);
-  html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, "");
-  html = html.replace("</head>", `  <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\\n</head>`);
+  html = withoutCanonical(html);
+  html = html.replace("</head>", '  <link rel="canonical" href="' + escapeHtml(canonicalUrl) + '" />\n</head>');
   return html;
 }
 
 for (const page of manifest.pages) {
   const html = renderPage(page);
-  const relativeDirectory = page.path === "/" ? "" : page.path.replace(/^\\/+/, "");
+  const relativeDirectory = page.path === "/" ? "" : page.path.slice(1);
   const outputPath = path.join(distDirectory, relativeDirectory, "index.html");
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, html, "utf8");
 }
 
+const baseUrl = manifest.baseUrl.endsWith("/")
+  ? manifest.baseUrl.slice(0, -1)
+  : manifest.baseUrl;
 const sitemapEntries = manifest.pages
   .filter((page) => page.sitemap)
   .map((page) => {
-    const url = manifest.baseUrl.replace(/\\/$/, "") + page.path;
-    return `  <url><loc>${escapeHtml(url)}</loc></url>`;
+    const url = baseUrl + page.path;
+    return "  <url><loc>" + escapeHtml(url) + "</loc></url>";
   });
 
 const sitemap = [
@@ -60,7 +77,7 @@ const sitemap = [
   ...sitemapEntries,
   '</urlset>',
   ''
-].join("\\n");
+].join("\n");
 
 await writeFile(path.join(distDirectory, "sitemap.xml"), sitemap, "utf8");
-console.log(`SEO: ${manifest.pages.length} páginas preparadas y ${sitemapEntries.length} URLs incluidas en sitemap.xml`);
+console.log("SEO: " + manifest.pages.length + " páginas preparadas y " + sitemapEntries.length + " URLs incluidas en sitemap.xml");
