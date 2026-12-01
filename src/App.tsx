@@ -5,7 +5,7 @@ import DestinationDetail from "./components/DestinationDetail";
 import TravelWorkspace from "./components/TravelWorkspace";
 import { DESTINATIONS } from "./data/destinations";
 
-const NEWSLETTER_EMAIL = "contacto@agenciagranmilla.com";
+const NEWSLETTER_RECIPIENT = "lucasmontenegroburgos@gmail.com";
 
 type Route =
   | { page: "home" }
@@ -30,33 +30,24 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() => readRoute());
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
-  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
 
-  async function handleNewsletterSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleNewsletterSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNewsletterSubmitting(true);
-    setNewsletterStatus("");
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/" + NEWSLETTER_EMAIL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email: newsletterEmail.trim(),
-          _replyto: newsletterEmail.trim(),
-          _subject: "Solicitud de suscripción a promociones de Gran Milla",
-          _template: "table",
-          message: "La siguiente dirección solicitó recibir novedades y promociones de Gran Milla: " + newsletterEmail.trim()
-        })
-      });
-      const result = await response.json().catch(() => ({})) as { success?: boolean | string; message?: string };
-      if (!response.ok || result.success === false || result.success === "false") throw new Error(result.message || "No se pudo registrar la solicitud.");
-      setNewsletterStatus("¡Gracias! Recibimos tu solicitud. Te contactaremos para confirmar la suscripción.");
-      setNewsletterEmail("");
-    } catch {
-      setNewsletterStatus("No pudimos enviar tu solicitud. Intentá nuevamente más tarde.");
-    } finally {
-      setNewsletterSubmitting(false);
-    }
+    const email = newsletterEmail.trim();
+    const subject = "Solicitud de suscripción al newsletter de Gran Milla";
+    const body = [
+      "Hola, Gran Milla:",
+      "",
+      "Quiero solicitar la suscripción al newsletter.",
+      "",
+      "Correo electrónico: " + email,
+      "",
+      "Saludos."
+    ].join("\n");
+    const mailto = "mailto:" + NEWSLETTER_RECIPIENT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    setNewsletterStatus("Se abrió tu aplicación de correo con la solicitud preparada. Enviá el mensaje para completar la solicitud.");
+    window.location.href = mailto;
   }
 
   useEffect(() => {
@@ -194,8 +185,8 @@ export default function App() {
                 onChange={(event) => setNewsletterEmail(event.target.value)}
                 required
               />
-              <button type="submit" disabled={newsletterSubmitting}>
-                {newsletterSubmitting ? "Enviando..." : "Suscribirme"}
+              <button type="submit">
+                Suscribirme
               </button>
             </div>
             {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
