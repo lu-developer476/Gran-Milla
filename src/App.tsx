@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import About from "./about";
 import DestinationsExplorer from "./components/DestinationsExplorer";
 import DestinationDetail from "./components/DestinationDetail";
-import ContactForm from "./components/ContactForm";
+import TravelWorkspace from "./components/TravelWorkspace";
 import { DESTINATIONS } from "./data/destinations";
 
 type Route =
   | { page: "home" }
   | { page: "about" }
+  | { page: "travel" }
   | { page: "destination"; slug: string }
   | { page: "not-found" };
 
@@ -15,6 +16,7 @@ function readRoute(): Route {
   const path = window.location.hash.replace(/^#\/?/, "").split("?")[0];
   if (!path || path === "destinos") return { page: "home" };
   if (path === "about") return { page: "about" };
+  if (path === "mi-viaje") return { page: "travel" };
 
   const destinationMatch = path.match(/^destinos\/([^/]+)$/);
   if (destinationMatch) return { page: "destination", slug: destinationMatch[1] };
@@ -30,10 +32,21 @@ export default function App() {
       window.history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
     }
 
-    const handleRouteChange = () => {
-      setRoute(readRoute());
-      window.scrollTo({ top: 0, behavior: "auto" });
+    const scrollToCatalogWhenRequested = () => {
+      window.requestAnimationFrame(() => document.getElementById("destinos")?.scrollIntoView({ behavior: "auto" }));
     };
+
+    const handleRouteChange = () => {
+      const nextRoute = readRoute();
+      setRoute(nextRoute);
+      if (nextRoute.page === "home" && (window.location.hash === "#/destinos" || window.location.hash === "#destinos")) {
+        scrollToCatalogWhenRequested();
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    };
+
+    if (window.location.hash === "#/destinos" || window.location.hash === "#destinos") scrollToCatalogWhenRequested();
 
     window.addEventListener("hashchange", handleRouteChange);
     return () => window.removeEventListener("hashchange", handleRouteChange);
@@ -46,7 +59,7 @@ export default function App() {
       return;
     }
 
-    document.title = route.page === "about" ? "Quiénes somos | Gran Milla" : "Gran Milla | Descubrí Argentina";
+    document.title = route.page === "about" ? "Quiénes somos | Gran Milla" : route.page === "travel" ? "Mi viaje | Gran Milla" : "Gran Milla | Descubrí Argentina";
   }, [route]);
 
   const selectedDestination =
@@ -66,6 +79,7 @@ export default function App() {
         <nav className="site-nav" aria-label="Navegación principal">
           <a href="#/">Inicio</a>
           <a href="#/destinos">Destinos</a>
+          <a href="#/mi-viaje">Mi viaje</a>
           <a href="#/about">Quiénes somos</a>
         </nav>
       </header>
@@ -121,20 +135,13 @@ export default function App() {
               </div>
             </section>
 
-            <section className="contact-section glass-card" aria-labelledby="contact-title">
-              <p className="eyebrow">Estamos para orientarte</p>
-              <h2 id="contact-title">Contacto</h2>
-              <p className="contact-intro">
-                ¿Tenés una consulta sobre un destino? Dejanos tu mensaje. Este formulario todavía
-                es una demostración y no transmite datos; la conexión de contacto se incorporará
-                en una etapa posterior.
-              </p>
-              <ContactForm />
-            </section>
+
           </>
         )}
 
         {route.page === "about" && <About />}
+
+        {route.page === "travel" && <TravelWorkspace />}
 
         {route.page === "destination" && selectedDestination && (
           <DestinationDetail destination={selectedDestination} />

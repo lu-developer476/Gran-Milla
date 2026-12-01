@@ -1,11 +1,15 @@
 import DestinationMap from "./DestinationMap";
 import type { Destination } from "../data/destinations";
+import { useTravel } from "../context/TravelContext";
 
 interface DestinationDetailProps {
   destination: Destination;
 }
 
 export default function DestinationDetail({ destination }: DestinationDetailProps) {
+  const { isFavorite, toggleFavorite } = useTravel();
+  const destinationFavorite = { type: "destination" as const, destinationSlug: destination.slug };
+  const destinationSaved = isFavorite(destinationFavorite);
   return (
     <article className="destination-detail">
       <a className="back-link" href="#/destinos">← Volver a destinos</a>
@@ -21,7 +25,7 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
         <div className="destination-detail-overlay">
           <span className="destination-region">{destination.region}</span>
           <p className="destination-province">{destination.province}</p>
-          <h1>{destination.name}</h1>
+          <div className="destination-title-row"><h1>{destination.name}</h1><button className="favorite-toggle detail-favorite" type="button" aria-pressed={destinationSaved} onClick={() => toggleFavorite(destinationFavorite)}>{destinationSaved ? "♥ Guardado" : "♡ Guardar destino"}</button></div>
           <p>{destination.description}</p>
         </div>
       </header>
@@ -50,6 +54,8 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
           </div>
           <div className="attraction-grid">
             {destination.attractions.map((attraction) => {
+              const attractionFavorite = { type: "attraction" as const, destinationSlug: destination.slug, attractionName: attraction.name };
+              const attractionSaved = isFavorite(attractionFavorite);
               const mapLink =
                 "https://www.openstreetmap.org/?mlat=" +
                 attraction.coordinates.lat +
@@ -67,6 +73,7 @@ export default function DestinationDetail({ destination }: DestinationDetailProp
                     <p>{attraction.description}</p>
                   </div>
                   <div className="attraction-links">
+                    <button className="favorite-inline" type="button" aria-pressed={attractionSaved} onClick={() => toggleFavorite(attractionFavorite)}>{attractionSaved ? "♥ Guardado" : "♡ Guardar atractivo"}</button>
                     <a href={mapLink} target="_blank" rel="noreferrer">Ver ubicación ↗</a>
                     {attraction.sourceUrl && (
                       <a href={attraction.sourceUrl} target="_blank" rel="noreferrer">Información oficial ↗</a>
