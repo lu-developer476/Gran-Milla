@@ -4,6 +4,8 @@ import DestinationsExplorer from "./components/DestinationsExplorer";
 import DestinationDetail from "./components/DestinationDetail";
 import TravelWorkspace from "./components/TravelWorkspace";
 import { DESTINATIONS } from "./data/destinations";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
 
 const NEWSLETTER_RECIPIENT = "lucasmontenegroburgos@gmail.com";
 
@@ -12,13 +14,20 @@ type Route =
   | { page: "about" }
   | { page: "travel" }
   | { page: "destination"; slug: string }
+  | { page: "privacy" }
+  | { page: "terms" }
   | { page: "not-found" };
 
 function readRoute(): Route {
-  const path = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+  const pathname = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  const hashPath = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+  const path = pathname || hashPath;
+
   if (!path || path === "destinos") return { page: "home" };
-  if (path === "about") return { page: "about" };
+  if (path === "about" || path === "contacto") return { page: "about" };
   if (path === "mi-viaje") return { page: "travel" };
+  if (path === "privacidad") return { page: "privacy" };
+  if (path === "terminos") return { page: "terms" };
 
   const destinationMatch = path.match(/^destinos\/([^/]+)$/);
   if (destinationMatch) return { page: "destination", slug: destinationMatch[1] };
@@ -38,9 +47,11 @@ export default function App() {
     const body = [
       "Hola, Gran Milla:",
       "",
-      "Quiero solicitar la suscripción al newsletter.",
+      "Quiero solicitar la suscripción al newsletter de Gran Milla.",
       "",
       "Correo electrónico: " + email,
+      "",
+      "Al enviar este mensaje, confirmo que acepto recibir novedades y promociones de Gran Milla. Sé que puedo solicitar la baja en cualquier momento.",
       "",
       "Saludos."
     ].join("\n");
@@ -51,10 +62,6 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (!window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
-    }
-
     const scrollToCatalogWhenRequested = () => {
       window.requestAnimationFrame(() => document.getElementById("destinos")?.scrollIntoView({ behavior: "auto" }));
     };
@@ -62,17 +69,22 @@ export default function App() {
     const handleRouteChange = () => {
       const nextRoute = readRoute();
       setRoute(nextRoute);
-      if (nextRoute.page === "home" && (window.location.hash === "#/destinos" || window.location.hash === "#destinos")) {
-        scrollToCatalogWhenRequested();
-      } else {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }
+      const currentPath = window.location.pathname.replace(/\/+$/, "");
+      const catalogRequested = currentPath === "/destinos" || window.location.hash === "#/destinos" || window.location.hash === "#destinos";
+      if (nextRoute.page === "home" && catalogRequested) scrollToCatalogWhenRequested();
+      else window.scrollTo({ top: 0, behavior: "auto" });
     };
 
-    if (window.location.hash === "#/destinos" || window.location.hash === "#destinos") scrollToCatalogWhenRequested();
+    if (window.location.pathname.replace(/\/+$/, "") === "/destinos" || window.location.hash === "#/destinos" || window.location.hash === "#destinos") {
+      scrollToCatalogWhenRequested();
+    }
 
     window.addEventListener("hashchange", handleRouteChange);
-    return () => window.removeEventListener("hashchange", handleRouteChange);
+    window.addEventListener("popstate", handleRouteChange);
+    return () => {
+      window.removeEventListener("hashchange", handleRouteChange);
+      window.removeEventListener("popstate", handleRouteChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -82,7 +94,14 @@ export default function App() {
       return;
     }
 
-    document.title = route.page === "about" ? "Contacto | Gran Milla" : route.page === "travel" ? "Mi viaje | Gran Milla" : "Gran Milla | Descubrí Argentina";
+    const pageTitles: Record<string, string> = {
+      home: "Gran Milla | Descubrí Argentina",
+      about: "Contacto | Gran Milla",
+      travel: "Mi viaje | Gran Milla",
+      privacy: "Política de privacidad | Gran Milla",
+      terms: "Términos y condiciones | Gran Milla"
+    };
+    document.title = pageTitles[route.page] ?? "Gran Milla | Descubrí Argentina";
   }, [route]);
 
   const selectedDestination =
@@ -93,14 +112,14 @@ export default function App() {
   return (
     <div className="page-shell">
       <header className="site-header">
-        <a className="site-brand" href="#/" aria-label="Gran Milla, volver al inicio">
+        <a className="site-brand" href="/" aria-label="Gran Milla, volver al inicio">
           <img src="/logo.png" alt="Gran Milla" width="68" height="68" />
         </a>
         <nav className="site-nav" aria-label="Navegación principal">
-          <a href="#/">Inicio</a>
-          <a href="#/destinos">Destinos</a>
-          <a href="#/mi-viaje">Mi viaje</a>
-          <a href="#/about">Contacto</a>
+          <a href="/">Inicio</a>
+          <a href="/destinos">Destinos</a>
+          <a href="/mi-viaje">Mi viaje</a>
+          <a href="/contacto">Contacto</a>
         </nav>
       </header>
 
@@ -153,13 +172,15 @@ export default function App() {
 
         {route.page === "about" && <About />}
         {route.page === "travel" && <TravelWorkspace />}
+        {route.page === "privacy" && <PrivacyPolicy />}
+        {route.page === "terms" && <TermsOfUse />}
         {route.page === "destination" && selectedDestination && <DestinationDetail destination={selectedDestination} />}
 
         {route.page === "destination" && !selectedDestination && (
           <section className="not-found glass-card">
             <p className="eyebrow">No encontramos esa ficha</p>
             <h1>Este destino todavía no está disponible.</h1>
-            <a className="primary-link" href="#/destinos">Volver a los destinos</a>
+            <a className="primary-link" href="/destinos">Volver a los destinos</a>
           </section>
         )}
 
@@ -167,7 +188,7 @@ export default function App() {
           <section className="not-found glass-card">
             <p className="eyebrow">Página no encontrada</p>
             <h1>Volvamos a explorar Argentina.</h1>
-            <a className="primary-link" href="#/">Ir al inicio</a>
+            <a className="primary-link" href="/">Ir al inicio</a>
           </section>
         )}
 
@@ -189,15 +210,19 @@ export default function App() {
                 Suscribirme
               </button>
             </div>
+            <label className="newsletter-consent" htmlFor="newsletter-consent">
+              <input id="newsletter-consent" type="checkbox" required />
+              <span>Acepto recibir novedades y promociones de Gran Milla. Puedo solicitar la baja en cualquier momento. <a href="/privacidad">Política de privacidad</a>.</span>
+            </label>
             {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
+            <small>Al suscribirte se abrirá tu aplicación de correo con la solicitud preparada; deberás enviar el mensaje para completar el pedido.</small>
           </form>
           <p className="footer-copyright"><strong>©</strong> 2026 Gran Milla S.R.L. - <strong>Todos los derechos reservados.</strong></p>
           <nav className="footer-legal" aria-label="Información legal">
-            <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/texact.htm" target="_blank" rel="noreferrer">Ley 24.240</a>
-            <a href="https://almundo.com.ar/legales/condiciones-generales" target="_blank" rel="noreferrer">Condiciones generales</a>
-            <a href="https://almundo.com.ar/legales/politica-de-seguridad" target="_blank" rel="noreferrer">Política de seguridad</a>
-            <a href="https://almundo.com.ar/legales/politica-de-privacidad" target="_blank" rel="noreferrer">Política de privacidad</a>
-            <a href="https://almundo.com.ar/legales/politica-de-uso-del-sitio" target="_blank" rel="noreferrer">Términos y condiciones del uso del sitio</a>
+            <a href="https://www.argentina.gob.ar/normativa/nacional/ley-24065-638/actualizacion" target="_blank" rel="noreferrer">Ley 24.240</a>
+            <a href="https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion" target="_blank" rel="noreferrer">Ley 25.326</a>
+            <a href="/terminos">Términos y condiciones</a>
+            <a href="/privacidad">Política de privacidad</a>
           </nav>
         </footer>
       </main>
