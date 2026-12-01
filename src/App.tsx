@@ -212,7 +212,7 @@ export default function App() {
             </div>
             <label className="newsletter-consent" htmlFor="newsletter-consent">
               <input id="newsletter-consent" type="checkbox" required />
-              <span>Acepto recibir novedades y promociones de Gran Milla. Puedo solicitar la baja en cualquier momento. <a href="/privacidad">Política de privacidad</a>.</span>
+              <span>Acepto recibir novedades y promociones.</span>
             </label>
             {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
             <small>Al suscribirte se abrirá tu aplicación de correo con la solicitud preparada; deberás enviar el mensaje para completar el pedido.</small>
