@@ -17,10 +17,11 @@ export default function ContactForm({ itinerarySummary = "" }: ContactFormProps)
     event.preventDefault();
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const intent = submitter?.value === "itinerary" ? "itinerary" : "contact";
-    if (!ENV.formSubmitEmail) {
-      setStatus("El formulario todavía no está habilitado. Falta configurar VITE_FORMSUBMIT_EMAIL en las variables de entorno de Vercel.");
+    if (!ENV.contactEmail) {
+      setStatus("El formulario todavía no está habilitado. Falta configurar VITE_CONTACT_EMAIL en las variables de entorno de Vercel.");
       return;
     }
+    const honeypotValue = String(new FormData(event.currentTarget).get("_honey") ?? "");
     if (intent === "contact" && !form.message.trim()) {
       setStatus("Escribí tu consulta antes de enviarla.");
       return;
@@ -38,11 +39,11 @@ export default function ContactForm({ itinerarySummary = "" }: ContactFormProps)
       _replyto: form.email.trim(),
       _subject: intent === "itinerary" ? "Nuevo itinerario desde Gran Milla" : "Nueva consulta desde Gran Milla",
       _template: "table",
-      _honey: ""
+      _honey: honeypotValue
     };
     if (intent === "itinerary") payload.itinerary = itinerarySummary;
     try {
-      const response = await fetch("https://formsubmit.co/ajax/" + ENV.formSubmitEmail, {
+      const response = await fetch("https://formsubmit.co/ajax/" + ENV.contactEmail, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
@@ -70,12 +71,13 @@ export default function ContactForm({ itinerarySummary = "" }: ContactFormProps)
         </div>
         <label><span>Mensaje (opcional al enviar el itinerario)</span><textarea name="message" placeholder="Contanos qué necesitás o qué tipo de viaje estás buscando..." value={form.message} onChange={handleChange} /></label>
         <input type="hidden" name="itinerary" value={itinerarySummary} />
+        <p className="form-privacy-note">Usamos estos datos para responder tu consulta o revisar el itinerario que compartís. <a href="/privacidad">Consultá la política de privacidad</a>.</p>
         <div className="honeypot-field" aria-hidden="true"><label>Dejá este campo vacío<input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label></div>
         <div className="workspace-form-actions">
-          <button type="submit" name="intent" value="contact" disabled={isSubmitting || !ENV.formSubmitEmail}>{isSubmitting ? "Enviando..." : "Enviar consulta"}</button>
-          <button type="submit" name="intent" value="itinerary" className="secondary-action" disabled={isSubmitting || !ENV.formSubmitEmail || !itinerarySummary.trim()}>Enviar mi itinerario</button>
+          <button type="submit" name="intent" value="contact" disabled={isSubmitting || !ENV.contactEmail}>{isSubmitting ? "Enviando..." : "Enviar consulta"}</button>
+          <button type="submit" name="intent" value="itinerary" className="secondary-action" disabled={isSubmitting || !ENV.contactEmail || !itinerarySummary.trim()}>Enviar mi itinerario</button>
         </div>
-        {!ENV.formSubmitEmail && <p className="configuration-note" role="note">Para activar los envíos, configurá VITE_FORMSUBMIT_EMAIL en Vercel con el correo receptor o el identificador privado de FormSubmit.</p>}
+        {!ENV.contactEmail && <p className="configuration-note" role="note">Para activar los envíos, configurá VITE_CONTACT_EMAIL en Vercel con el correo receptor o el identificador privado de FormSubmit.</p>}
       </form>
       {status && <p className="form-status" role="status" aria-live="polite">{status}</p>}
     </section>
