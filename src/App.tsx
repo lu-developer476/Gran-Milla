@@ -69,8 +69,6 @@ export default function App() {
 
   return (
     <div className="page-shell">
-      <div className="animated-map" aria-hidden="true" />
-
       <header className="site-header">
         <a className="site-brand" href="#/" aria-label="Gran Milla, volver al inicio">
           <img src="/logo.png" alt="" width="48" height="48" />
