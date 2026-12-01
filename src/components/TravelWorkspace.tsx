@@ -15,7 +15,7 @@ function stopLabel(stop: PlannedStop): string {
   if (!destination) return "Destino no disponible";
   return stop.attractionName ? destination.name + " · " + stop.attractionName : destination.name + " · Recorrido general";
 }
-function buildTripSummary(trip: { title: string; startDate: string; endDate: string; travelers: number; items: PlannedStop[]; notes: string }): string {
+function buildTripSummary(trip: { title: string; startDate: string; endDate: string; travelers: number; items: PlannedStop[]; notes: string; tasks: { label: string; done: boolean }[] }): string {
   const dates = trip.startDate && trip.endDate ? trip.startDate + " al " + trip.endDate : trip.startDate || trip.endDate || "Fechas a definir";
   const lines = [trip.title, "Fechas: " + dates, "Viajeros: " + trip.travelers, "", "Itinerario:"];
   Array.from(new Set(trip.items.map(item => item.day))).sort((a,b) => a-b).forEach(day => {
@@ -23,6 +23,7 @@ function buildTripSummary(trip: { title: string; startDate: string; endDate: str
     trip.items.filter(item => item.day === day).forEach(item => lines.push("  - " + stopLabel(item)));
   });
   if (trip.notes.trim()) lines.push("", "Notas: " + trip.notes.trim());
+  if (trip.tasks.length) { lines.push("", "Preparativos:"); trip.tasks.forEach(task => lines.push((task.done ? "[x] " : "[ ] ") + task.label)); }
   return lines.join("\n");
 }
 function formatSavedDate(value: string): string {
@@ -31,13 +32,16 @@ function formatSavedDate(value: string): string {
 }
 
 export default function TravelWorkspace() {
-  const { favorites, draft, trips, toggleFavorite, updateDraft, addStop, updateStopDay, removeStop, saveDraft, loadTrip, deleteTrip, createNewTrip } = useTravel();
+  const { favorites, draft, trips, toggleFavorite, updateDraft, addStop, updateStopDay, removeStop, saveDraft, loadTrip, deleteTrip, createNewTrip, toggleTask, addTask, removeTask } = useTravel();
   const [selectedDestinationSlug, setSelectedDestinationSlug] = useState("");
   const [selectedAttractionName, setSelectedAttractionName] = useState("");
   const [selectedDay, setSelectedDay] = useState(1);
+  const [newTaskLabel, setNewTaskLabel] = useState("");
   const selectedDestination = DESTINATIONS.find(item => item.slug === selectedDestinationSlug);
   const itinerarySummary = useMemo(() => buildTripSummary(draft), [draft]);
   const days = Array.from(new Set(draft.items.map(item => item.day))).sort((a,b) => a-b);
+  const completedTasks = draft.tasks.filter(task => task.done).length;
+  const taskProgress = draft.tasks.length ? Math.round((completedTasks / draft.tasks.length) * 100) : 0;
   const validFavorites = favorites.map(favorite => ({ favorite, item: favoriteLabel(favorite) }))
     .filter((entry): entry is { favorite: FavoriteReference; item: NonNullable<ReturnType<typeof favoriteLabel>> } => Boolean(entry.item));
 
@@ -46,6 +50,9 @@ export default function TravelWorkspace() {
     if (!selectedDestinationSlug || !Number.isInteger(selectedDay) || selectedDay < 1 || selectedDay > 60) return;
     addStop({ day: selectedDay, destinationSlug: selectedDestinationSlug, ...(selectedAttractionName ? { attractionName: selectedAttractionName } : {}) });
     setSelectedAttractionName("");
+  }
+  function handleAddTask(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); addTask(newTaskLabel); setNewTaskLabel("");
   }
   function exportItinerary() {
     const blob = new Blob([itinerarySummary], { type: "text/plain;charset=utf-8" });
@@ -92,9 +99,15 @@ export default function TravelWorkspace() {
             <label className="day-field"><span>Día</span><input type="number" min="1" max="60" value={selectedDay} onChange={event => setSelectedDay(Number(event.target.value))} /></label>
             <button type="submit" disabled={!selectedDestinationSlug}>Agregar parada</button>
           </form>
-          {draft.items.length ? <div className="itinerary-days">{days.map(day => <section className="itinerary-day" key={day}><h3>Día {day}</h3><ol>
-            {draft.items.filter(item => item.day === day).map(item => <li key={item.id}><span>{stopLabel(item)}</span><label><span className="visually-hidden">Mover a otro día</span><input type="number" aria-label={"Día de " + stopLabel(item)} min="1" max="60" value={item.day} onChange={event => updateStopDay(item.id, Number(event.target.value))} /></label><button className="icon-action" type="button" onClick={() => removeStop(item.id)} aria-label={"Quitar " + stopLabel(item)}>Quitar</button></li>)}
-          </ol></section>)}</div> : <div className="workspace-empty compact"><h3>Tu itinerario está vacío</h3><p>Agregá destinos o atractivos y asignales el día en que pensás visitarlos.</p></div>}
+          {draft.items.length ? <div className="itinerary-days">{days.map(day => {
+            const dayItems = draft.items.filter(item => item.day === day);
+            const distinctDestinations = new Set(dayItems.map(item => item.destinationSlug)).size;
+            return <section className="itinerary-day" key={day}><h3>Día {day}</h3>
+              {distinctDestinations > 1 && <p className="itinerary-warning">Este día combina {distinctDestinations} destinos distintos. Revisá los tiempos de traslado antes de confirmar el recorrido.</p>}
+              {dayItems.length > 3 && <p className="itinerary-warning">Hay {dayItems.length} paradas en esta jornada. Dejá margen para traslados, comidas e imprevistos.</p>}
+              <ol>{dayItems.map(item => <li key={item.id}><span>{stopLabel(item)}</span><label><span className="visually-hidden">Mover a otro día</span><input type="number" aria-label={"Día de " + stopLabel(item)} min="1" max="60" value={item.day} onChange={event => updateStopDay(item.id, Number(event.target.value))} /></label><button className="icon-action" type="button" onClick={() => removeStop(item.id)} aria-label={"Quitar " + stopLabel(item)}>Quitar</button></li>)}</ol>
+            </section>;
+          })}</div> : <div className="workspace-empty compact"><h3>Tu itinerario está vacío</h3><p>Agregá destinos o atractivos y asignales el día en que pensás visitarlos.</p></div>}
           <label className="trip-notes"><span>Notas del viaje</span><textarea rows={3} value={draft.notes} onChange={event => updateDraft({ notes: event.target.value })} placeholder="Traslados pendientes, reservas, horarios a confirmar..." /></label>
           <div className="planner-actions">
             <button type="button" onClick={saveDraft} disabled={!draft.items.length}>Guardar viaje</button>
@@ -105,6 +118,14 @@ export default function TravelWorkspace() {
           <p className="storage-note">Los cambios se guardan automáticamente en el almacenamiento local de este navegador. No se sincronizan entre dispositivos.</p>
         </section>
       </div>
+
+      <section className="trip-checklist glass-card" aria-labelledby="trip-checklist-title">
+        <div className="section-heading"><div><p className="eyebrow">Preparativos importantes</p><h2 id="trip-checklist-title">Antes de salir</h2></div><span className="results-count">{completedTasks}/{draft.tasks.length} listos</span></div>
+        <p className="section-description">Una planificación realista no termina al elegir lugares. Marcá lo que ya resolviste y agregá pendientes propios; el progreso queda guardado con este viaje.</p>
+        <div className="checklist-progress" role="progressbar" aria-label="Preparativos completados" aria-valuemin={0} aria-valuemax={100} aria-valuenow={taskProgress}><span style={{ width: taskProgress + "%" }} /></div>
+        <ul className="trip-task-list">{draft.tasks.map(task => <li key={task.id}><label><input type="checkbox" checked={task.done} onChange={() => toggleTask(task.id)} /><span>{task.label}</span></label><button className="icon-action" type="button" onClick={() => removeTask(task.id)} aria-label={"Eliminar tarea: " + task.label}>Quitar</button></li>)}</ul>
+        <form className="add-task-form" onSubmit={handleAddTask}><label htmlFor="new-trip-task">Agregar otro preparativo</label><div><input id="new-trip-task" value={newTaskLabel} onChange={event => setNewTaskLabel(event.target.value)} maxLength={100} placeholder="Ej. Comprar entradas con anticipación" /><button type="submit" disabled={!newTaskLabel.trim()}>Agregar</button></div></form>
+      </section>
 
       <section className="saved-trips-panel glass-card" aria-labelledby="saved-trips-title">
         <div className="section-heading"><div><p className="eyebrow">Tus planes anteriores</p><h2 id="saved-trips-title">Viajes guardados</h2></div><span className="results-count">{trips.length} viajes</span></div>
