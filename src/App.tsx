@@ -215,7 +215,7 @@ export default function App() {
               <span>Acepto recibir novedades y promociones.</span>
             </label>
             {newsletterStatus && <p className="newsletter-status" role="status" aria-live="polite">{newsletterStatus}</p>}
-            <small>Al suscribirte se abrirá tu aplicación de correo con la solicitud preparada; deberás enviar el mensaje para completar el pedido.</small>
+            <small>Se abrirá tu aplicación de correo con la solicitud preparada para enviar el mensaje.</small>
           </form>
           <p className="footer-copyright"><strong>©</strong> 2026 Gran Milla S.R.L. - <strong>Todos los derechos reservados.</strong></p>
           <nav className="footer-legal" aria-label="Información legal">
