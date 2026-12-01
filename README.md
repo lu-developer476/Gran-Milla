@@ -19,6 +19,7 @@ Gran Milla es una aplicación web desarrollada con **React + TypeScript + Vite**
 - Validación de la cantidad de días del itinerario frente a las fechas del viaje.
 - Duraciones de visita y tipo de atractivo (punto, área o circuito), con aclaración de que no incluyen traslados.
 - Formulario de contacto y envío de itinerarios por correo mediante FormSubmit.
+- Solicitud de suscripción al newsletter mediante `mailto:`; el visitante confirma el envío desde su aplicación de correo.
 
 > Las duraciones de visita son estimaciones editoriales y no incluyen traslados. Las distancias del planificador son geográficas en línea recta, no distancias viales ni tiempos de conducción. Los horarios, tarifas, accesos, reservas y condiciones operativas deben verificarse con las fuentes oficiales antes de viajar.
 
@@ -58,11 +59,15 @@ Gran-Milla/
 
 La aplicación utiliza rutas basadas en hash, por lo que las fichas tienen enlaces compartibles y funcionan al recargar la página:
 
-- Inicio: /#/
-- Quiénes somos: /#/about
-- Catálogo: /#/destinos
-- Ficha individual: /#/destinos/<slug>
-- Mi viaje: /#/mi-viaje
+- Inicio: /
+- Catálogo: /destinos
+- Ficha individual: /destinos/<slug>
+- Mi viaje: /mi-viaje
+- Contacto: /contacto
+- Política de privacidad: /privacidad
+- Términos y condiciones: /terminos
+
+Las rutas anteriores basadas en hash continúan aceptándose por compatibilidad.
 
 Los slugs actuales son: ushuaia, el-calafate, bariloche, san-martin-de-los-andes, mendoza, valles-calchaquies, purmamarca, iguazu, sierras-centrales y mar-del-plata.
 
@@ -78,19 +83,28 @@ La aplicación estará disponible en localhost:5173.
 ## Scripts
 
 - npm run dev: servidor local.
-- npm run build: verificación TypeScript y build de producción.
+- npm run build: verificación TypeScript y build de producción, con páginas HTML estáticas y sitemap.
+- npm test: pruebas automatizadas de filtros, favoritos, fechas y evaluación de itinerarios.
 - npm run preview: vista previa del build.
 
 ## Mi viaje y almacenamiento
 
 La sección **Mi viaje** centraliza favoritos, planificación diaria, viajes guardados, exportación e impresión. Cada itinerario incluye una lista editable de preparativos (reservas, transporte, rutas, clima y documentación) y avisos orientativos para detectar jornadas demasiado cargadas. Los datos se almacenan en `localStorage` del navegador: no requieren cuenta ni base de datos, pero tampoco se sincronizan automáticamente entre dispositivos. Para conservar una copia, exportá el itinerario o imprimilo como PDF.
 
-## Configurar FormSubmit en Vercel
+## Configurar el formulario de contacto en Vercel
 
-1. Definí `VITE_FORMSUBMIT_EMAIL` en las variables de entorno del proyecto de Vercel con el correo receptor o el identificador privado de FormSubmit.
+1. Definí `VITE_CONTACT_EMAIL=contacto@agenciagranmilla.com` en las variables de entorno del proyecto de Vercel. Esta dirección recibe las consultas y los itinerarios; el newsletter no utiliza FormSubmit.
 2. Volvé a desplegar la aplicación para que Vite incorpore la variable al build.
 3. Hacé un primer envío desde el formulario y confirmá el formulario desde el correo de activación que envía FormSubmit. Hasta completar esa confirmación, los envíos no llegan al buzón habitual.
 
 La variable se incorpora al frontend porque FormSubmit recibe los envíos directamente desde el navegador; no debe tratarse como una contraseña. Para reducir la exposición del correo, FormSubmit permite utilizar un identificador privado en lugar de la dirección visible. El envío AJAX no incluye una respuesta automática al visitante.
 
-Copiá `.env.example` a `.env.local` para probarlo localmente. En Vercel, cargá la misma variable en **Settings → Environment Variables** y generá un nuevo deployment.
+Copiá `.env.example` a `.env.local` para probarlo localmente. En Vercel, cargá la variable en **Settings → Environment Variables** y generá un nuevo deployment.
+
+El newsletter usa `mailto:lucasmontenegroburgos@gmail.com`: abre un mensaje preparado en el cliente de correo del visitante y no registra suscripciones de forma automática.
+
+## Páginas legales y SEO
+
+Las páginas públicas de privacidad y términos están disponibles en `/privacidad` y `/terminos`. El build genera páginas HTML con metadatos específicos para cada destino, `sitemap.xml` y publica `robots.txt`.
+
+La política de privacidad identifica como pendiente la denominación jurídica completa y el domicilio legal del responsable, porque esos datos deben ser confirmados por el titular antes de considerar definitiva la documentación.
